@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Offerte Salute — Header & Navigation (Etapa 01)
+   ========================================================================== */
+
+:root {
+  --os-bg: #ffffff;
+  --os-navy: #0b233f;
+  --os-brand: #0499ed;
+  --os-mobile-divider: #eef3f8;
+  --os-header-height: 76px;
+  --os-container-max: 1140px;
+  --os-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--os-font-sans);
+  color: var(--os-navy);
+  background-color: var(--os-bg);
+  overflow-x: hidden;
+}
+
+/* Header wrapper */
+.site-header {
+  position: relative;
+  width: 100%;
+  background-color: var(--os-bg);
+  z-index: 100;
+}
+
+.header-container {
+  max-width: var(--os-container-max);
+  min-height: var(--os-header-height);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* Brand Logo */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.brand-logo__img {
+  display: block;
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Desktop Navigation */
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: clamp(20px, 2.5vw, 34px);
+}
+
+.nav-item {
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--os-navy);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 4px 0;
+  transition: color 0.18s ease;
+}
+
+.nav-link.is-active {
+  font-weight: 700;
+}
+
+.nav-link:hover {
+  color: var(--os-brand);
+}
+
+.brand-logo:focus-visible,
+.nav-link:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--os-brand);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Mobile Toggle Button */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: var(--os-navy);
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background-color: var(--os-navy);
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.18s ease;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Tablet & Mobile Responsive Navigation */
+@media (max-width: 860px) {
+  :root {
+    --os-header-height: 68px;
+  }
+
+  .header-container {
+    padding: 10px 20px;
+  }
+
+  .brand-logo__img {
+    height: 42px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--os-bg);
+    border-top: 1px solid var(--os-mobile-divider);
+    border-bottom: 1px solid var(--os-mobile-divider);
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.2s ease, visibility 0.25s ease;
+  }
+
+  .site-nav.is-open {
+    max-height: 360px;
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 14px;
+  }
+
+  .nav-link {
+    display: block;
+    font-size: 16px;
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--os-mobile-divider);
+  }
+
+  .nav-item:last-child .nav-link {
+    border-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-link,
+  .nav-toggle__bar,
+  .site-nav {
+    transition: none;
+  }
+}

@@ -1,0 +1,195 @@
+/* ==========================================================================
+   Offerte Salute — Reviews Section: Recensione (Etapa 10)
+   ========================================================================== */
+
+.reviews-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 6px 0 46px;
+}
+
+.reviews-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.reviews-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.reviews-intro {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.58;
+  font-weight: 400;
+  color: #1f354d;
+  max-width: 88ch;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background-color: #eef6ff;
+  border-radius: 14px;
+  padding: 22px 28px;
+}
+
+.review-card__main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.review-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #dcebf9;
+}
+
+.review-avatar__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.review-body {
+  min-width: 0;
+}
+
+.review-quote-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.review-quote-icon {
+  width: 18px;
+  height: 14px;
+  margin-top: 4px;
+  color: var(--os-brand, #0499ed);
+  flex-shrink: 0;
+}
+
+.review-quote {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+}
+
+.review-author {
+  margin: 0 0 0 26px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #4f647a;
+}
+
+.review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  color: #f6b81d;
+}
+
+.review-star {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 860px) {
+  .reviews-section {
+    padding: 4px 0 38px;
+  }
+
+  .reviews-container {
+    padding: 0 20px;
+  }
+
+  .reviews-title {
+    font-size: 21px;
+  }
+
+  .reviews-intro {
+    font-size: 14.5px;
+    margin-bottom: 20px;
+  }
+
+  .reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 20px;
+  }
+
+  .review-card__main {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .review-avatar {
+    width: 64px;
+    height: 64px;
+  }
+
+  .review-quote {
+    font-size: 14.5px;
+  }
+
+  .review-stars {
+    margin-left: 78px;
+  }
+}
+
+@media (max-width: 480px) {
+  .review-card__main {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .review-quote-row {
+    justify-content: center;
+  }
+
+  .review-author {
+    margin-left: 0;
+  }
+
+  .review-stars {
+    margin-left: 0;
+    align-self: center;
+  }
+}

@@ -1,0 +1,59 @@
+/* ==========================================================================
+   Offerte Salute — How It Works Section: Come agisce Uro Active? (Etapa 09)
+   ========================================================================== */
+
+.how-it-works-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 6px 0 38px;
+}
+
+.how-it-works-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.how-it-works-title {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.how-it-works-text {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.58;
+  font-weight: 400;
+  color: var(--os-navy, #0b233f);
+  max-width: 88ch;
+}
+
+.how-it-works-text:last-child {
+  margin-bottom: 0;
+}
+
+.how-it-works-text strong {
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .how-it-works-section {
+    padding: 4px 0 32px;
+  }
+
+  .how-it-works-container {
+    padding: 0 20px;
+  }
+
+  .how-it-works-title {
+    font-size: 21px;
+  }
+
+  .how-it-works-text {
+    font-size: 14.5px;
+  }
+}

@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Offerte Salute — Product Description Section (Etapa 03)
+   ========================================================================== */
+
+.product-description {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 20px 0 36px;
+}
+
+.description-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.description-title {
+  margin: 0 0 14px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.description-text {
+  margin: 0 0 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #1f354d;
+  max-width: 92ch;
+}
+
+.description-text:last-child {
+  margin-bottom: 0;
+}
+
+/* Semantic Page Index (Google Sitelinks & Quick Navigation) */
+.page-index {
+  margin: 0 0 24px;
+  padding: 12px 18px;
+  background-color: #f6faff;
+  border: 1px solid #dce7f2;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.page-index__label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  white-space: nowrap;
+}
+
+.page-index__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px 16px;
+}
+
+.page-index__link {
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--os-brand, #0499ed);
+  text-decoration: none;
+}
+
+.page-index__link:hover {
+  text-decoration: underline;
+}
+
+.page-index__link:focus-visible {
+  outline: 2px solid var(--os-brand, #0499ed);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (max-width: 860px) {
+  .product-description {
+    padding: 16px 0 30px;
+  }
+
+  .description-container {
+    padding: 0 20px;
+  }
+
+  .description-title {
+    font-size: 21px;
+  }
+
+  .description-text {
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+}

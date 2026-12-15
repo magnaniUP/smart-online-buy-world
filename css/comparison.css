@@ -1,0 +1,191 @@
+/* ==========================================================================
+   Offerte Salute — Comparison Section: A confronto (Etapa 08)
+   ========================================================================== */
+
+.comparison-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 6px 0 46px;
+}
+
+.comparison-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.comparison-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.comparison-intro {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.58;
+  font-weight: 400;
+  color: #1f354d;
+  max-width: 88ch;
+}
+
+.comparison-table-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #dce7f2;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: center;
+}
+
+.comparison-table th,
+.comparison-table td {
+  padding: 13px 16px;
+  border-right: 1px solid #dce7f2;
+  border-bottom: 1px solid #dce7f2;
+  vertical-align: middle;
+}
+
+.comparison-table th:last-child,
+.comparison-table td:last-child {
+  border-right: 0;
+}
+
+.comparison-table tbody tr:last-child th,
+.comparison-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Column Proportions */
+.comparison-table col.col-feature {
+  width: 31%;
+}
+
+.comparison-table col.col-product {
+  width: 23%;
+}
+
+/* Table Header */
+.comparison-table thead th {
+  font-size: 14.5px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  background-color: #f6faff;
+  padding: 14px 16px;
+}
+
+.comparison-table thead th.is-featured {
+  background: linear-gradient(90deg, #0066b8 0%, #0499ed 100%);
+  color: #ffffff;
+}
+
+/* Table Body */
+.comparison-table tbody th {
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #1f354d;
+  background-color: #ffffff;
+  text-align: center;
+}
+
+.comparison-table tbody td {
+  background-color: #ffffff;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.comparison-table tbody td.is-featured {
+  background-color: #fafdff;
+}
+
+/* Status Indicators */
+.status-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status-mark--yes {
+  color: #18a957;
+}
+
+.status-mark--no {
+  color: #e53935;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 860px) {
+  .comparison-section {
+    padding: 4px 0 38px;
+  }
+
+  .comparison-container {
+    padding: 0 20px;
+  }
+
+  .comparison-title {
+    font-size: 21px;
+  }
+
+  .comparison-intro {
+    font-size: 14.5px;
+    margin-bottom: 18px;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 11px 8px;
+  }
+
+  .comparison-table thead th {
+    font-size: 13px;
+  }
+
+  .comparison-table tbody th {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 540px) {
+  .comparison-table col.col-feature {
+    width: 40%;
+  }
+
+  .comparison-table col.col-product {
+    width: 20%;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding: 10px 5px;
+  }
+
+  .comparison-table thead th {
+    font-size: 11.5px;
+    line-height: 1.25;
+  }
+
+  .comparison-table tbody th {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .status-mark {
+    font-size: 15px;
+  }
+}

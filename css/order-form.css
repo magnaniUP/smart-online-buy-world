@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Offerte Salute — Order Form & Promo Pricing
+   ========================================================================== */
+
+.hero-price-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 14px;
+  margin: 0 0 18px;
+}
+
+.hero-price__old {
+  font-size: clamp(16px, 1.5vw, 18px);
+  font-weight: 500;
+  color: #6b7f95;
+  text-decoration: line-through;
+}
+
+.hero-price__discount {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #e53935;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.order-form-card {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #d8e8f8;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 10px 26px rgba(11, 35, 63, 0.07);
+}
+
+.order-form-headline {
+  margin: 0 0 14px;
+  font-size: 15.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+}
+
+.order-form-headline span {
+  color: var(--os-brand, #0499ed);
+}
+
+.order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.order-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+}
+
+.order-form__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #354b63;
+  text-align: left;
+}
+
+.order-form__input {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #c9daec;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--os-navy, #0b233f);
+  background-color: #f9fcff;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.order-form__input:focus {
+  outline: none;
+  border-color: var(--os-brand, #0499ed);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(4, 153, 237, 0.16);
+}
+
+.order-form__submit {
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.order-form__note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #53687e;
+  text-align: center;
+}
+
+.order-form-error {
+  display: none;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #fdecea;
+  border: 1px solid #f5c2be;
+  color: #9e221b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.order-form-error.is-visible {
+  display: block;
+}
+
+/* Final CTA Banner Form Variant */
+.cta-final-card--with-form {
+  align-items: stretch;
+}
+
+.cta-final-card--with-form .cta-final-main {
+  flex: 1 1 320px;
+}
+
+.cta-final-form-wrap {
+  flex: 0 1 380px;
+  width: 100%;
+}
+
+.cta-final-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.cta-final-price-row .hero-price__value {
+  font-size: 22px;
+}
+
+@media (max-width: 860px) {
+  .cta-final-card--with-form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 18px;
+  }
+
+  .cta-final-form-wrap {
+    flex: 1 1 auto;
+  }
+
+  .order-form-card {
+    padding: 16px;
+  }
+}
+
+/* Promo Ticket Banner below Recensioni */
+.promo-ticket-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 12px 0 28px;
+}
+
+.promo-ticket-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.promo-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 26px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #eef7ff 0%, #fff8eb 100%);
+  border: 2px dashed var(--os-brand, #0499ed);
+  box-shadow: 0 10px 24px rgba(4, 153, 237, 0.1);
+  animation: promoTicketPulse 1.4s ease-in-out infinite;
+}
+
+.promo-ticket__left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.promo-ticket__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: var(--os-brand, #0499ed);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.promo-ticket__content {
+  min-width: 0;
+}
+
+.promo-ticket__title {
+  margin: 0 0 4px;
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+}
+
+.promo-ticket__text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #2f465f;
+}
+
+.promo-ticket__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background-color: #e53935;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(229, 57, 53, 0.25);
+  animation: promoBadgeBlink 1s ease-in-out infinite;
+}
+
+@keyframes promoTicketPulse {
+  0%, 100% {
+    border-color: var(--os-brand, #0499ed);
+    box-shadow: 0 10px 24px rgba(4, 153, 237, 0.14);
+    transform: scale(1);
+  }
+  50% {
+    border-color: #e53935;
+    box-shadow: 0 0 0 5px rgba(229, 57, 53, 0.18), 0 12px 28px rgba(229, 57, 53, 0.22);
+    transform: scale(1.01);
+  }
+}
+
+@keyframes promoBadgeBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 860px) {
+  .promo-ticket-container {
+    padding: 0 20px;
+  }
+
+  .promo-ticket {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 18px;
+    gap: 14px;
+  }
+
+  .promo-ticket__left {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

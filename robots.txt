@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /hondrovix/Hondrovix.php
+Disallow: /hondrovix/successhondrovix.html
+
+Sitemap: https://smartonlinebuyworld.com/sitemap.xml

@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Offerte Salute — Specialist Section: Chi è lo specialista? (Etapa 04)
+   ========================================================================== */
+
+.specialist-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 8px 0 42px;
+}
+
+.specialist-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.specialist-title {
+  margin: 0 0 18px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.specialist-card {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: stretch;
+  background-color: #eef6ff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Left Side — Specialist Photograph */
+.specialist-media {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 240px;
+  padding: 16px 12px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #e4f1ff 0%, #eef6ff 100%);
+}
+
+.specialist-media__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 265px;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+/* Right Side — Statement & Credentials */
+.specialist-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3vw, 34px) clamp(24px, 3.6vw, 44px);
+}
+
+.specialist-quote-icon {
+  display: block;
+  width: 34px;
+  height: 26px;
+  margin-bottom: 12px;
+  color: var(--os-brand, #0499ed);
+  flex-shrink: 0;
+}
+
+.specialist-quote {
+  margin: 0 0 18px;
+  font-size: clamp(16px, 1.5vw, 18.5px);
+  line-height: 1.48;
+  font-weight: 500;
+  color: var(--os-navy, #0b233f);
+}
+
+.specialist-meta {
+  margin: 0;
+}
+
+.specialist-author {
+  margin: 0 0 3px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+}
+
+.specialist-role {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  font-weight: 400;
+  color: #4f647a;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 860px) {
+  .specialist-section {
+    padding: 6px 0 34px;
+  }
+
+  .specialist-container {
+    padding: 0 20px;
+  }
+
+  .specialist-title {
+    font-size: 21px;
+    margin-bottom: 14px;
+  }
+
+  .specialist-card {
+    grid-template-columns: 1fr;
+  }
+
+  .specialist-media {
+    min-height: 220px;
+    padding: 16px 16px 0;
+  }
+
+  .specialist-media__img {
+    max-height: 250px;
+  }
+
+  .specialist-content {
+    padding: 22px 20px 26px;
+  }
+
+  .specialist-quote-icon {
+    width: 30px;
+    height: 23px;
+    margin-bottom: 10px;
+  }
+
+  .specialist-quote {
+    font-size: 15.5px;
+    margin-bottom: 14px;
+  }
+}

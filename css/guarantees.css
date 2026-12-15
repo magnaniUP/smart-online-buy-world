@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Offerte Salute — Guarantees Section (Etapa 06)
+   ========================================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.guarantees-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 4px 0 46px;
+}
+
+.guarantees-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.guarantees-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 24px 36px;
+}
+
+.guarantee-badge {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guarantee-badge__img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 860px) {
+  .guarantees-section {
+    padding: 4px 0 38px;
+  }
+
+  .guarantees-container {
+    padding: 0 20px;
+  }
+
+  .guarantees-grid {
+    flex-direction: column;
+    gap: 16px;
+  }
+}

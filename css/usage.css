@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Offerte Salute — Usage Section: Come usare il prodotto (Etapa 07)
+   ========================================================================== */
+
+.usage-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 6px 0 38px;
+}
+
+.usage-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.usage-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.usage-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #1f354d;
+  max-width: 82ch;
+}
+
+@media (max-width: 860px) {
+  .usage-section {
+    padding: 4px 0 32px;
+  }
+
+  .usage-container {
+    padding: 0 20px;
+  }
+
+  .usage-title {
+    font-size: 21px;
+  }
+
+  .usage-text {
+    font-size: 14.5px;
+  }
+}

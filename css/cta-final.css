@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Offerte Salute — Final CTA Section (Etapa 13)
+   ========================================================================== */
+
+.cta-final-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 6px 0 56px;
+}
+
+.cta-final-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.cta-final-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  background-color: #e6f3ff;
+  border-radius: 16px;
+  padding: 26px 34px;
+}
+
+.cta-final-main {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.cta-final-product-img {
+  display: block;
+  width: auto;
+  height: 86px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 12px rgba(11, 35, 63, 0.12));
+}
+
+.cta-final-copy {
+  min-width: 0;
+}
+
+.cta-final-title {
+  margin: 0 0 6px;
+  font-size: clamp(19px, 1.9vw, 23px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.cta-final-text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1f354d;
+}
+
+.cta-final-action {
+  flex-shrink: 0;
+}
+
+/* Reuse hero-cta visual style; adjust min-width slightly for balanced banner */
+.cta-final-action .hero-cta {
+  min-width: 236px;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 860px) {
+  .cta-final-section {
+    padding: 4px 0 44px;
+  }
+
+  .cta-final-container {
+    padding: 0 20px;
+  }
+
+  .cta-final-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+    padding: 24px 20px;
+  }
+
+  .cta-final-main {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .cta-final-product-img {
+    height: 96px;
+  }
+
+  .cta-final-title {
+    font-size: 20px;
+  }
+
+  .cta-final-text {
+    font-size: 14px;
+  }
+
+  .cta-final-action {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+
+  .cta-final-action .hero-cta {
+    width: 100%;
+    max-width: 300px;
+  }
+}
