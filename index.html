@@ -280,7 +280,7 @@
               Oferta Limitowana: <span>Zamów Hondrovix z rabatem 50%</span> i zapłać wygodnie przy odbiorze!
             </p>
             <div class="order-form-error js-order-error" role="alert"></div>
-            <form class="order-form js-order-form" action="hondrovix/Hondrovix.php" method="POST">
+            <form class="order-form js-order-form" action="/api/hondrovix" method="POST">
               <input type="hidden" name="offer_id" value="34045">
               <input type="hidden" name="stream_code" value="kxgy1">
               <input type="hidden" name="sub1" value="">
@@ -1494,7 +1494,7 @@
                 Wypełnij formularz: <span>promocja ważna do wyczerpania zapasów</span>
               </p>
               <div class="order-form-error js-order-error" role="alert"></div>
-              <form class="order-form js-order-form" action="hondrovix/Hondrovix.php" method="POST">
+              <form class="order-form js-order-form" action="/api/hondrovix" method="POST">
                 <input type="hidden" name="offer_id" value="34045">
                 <input type="hidden" name="stream_code" value="kxgy1">
                 <input type="hidden" name="sub1" value="">
@@ -1600,6 +1600,6 @@
   <script src="js/header.js" defer></script>
   <script src="js/products-slider.js" defer></script>
   <script src="js/faq.js" defer></script>
-  <script src="api/hondrovix.js" defer></script>
+  <script src="js/hondrovix-form.js" defer></script>
 </body>
 </html>

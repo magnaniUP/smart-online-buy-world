@@ -1,101 +1,202 @@
 'use strict';
 
 /**
- * Validação dos formulários (.js-order-form) e preenchimento automático de tracking antes do envio POST.
+ * Vercel Serverless Function: envia leads para a plataforma dr.cash (API v1/order)
+ * e redireciona para a página de obrigado.
+ * Oferta: 34045 | Stream code: kxgy1
  */
-const HondrovixForm = {
-  trackingFields: [
-    'sub1',
-    'sub2',
-    'sub3',
-    'sub4',
-    'sub5',
-    'utm_source',
-    'utm_medium',
-    'utm_campaign',
-    'utm_content',
-    'utm_term',
-  ],
 
-  populateTracking(form) {
-    const params = new URLSearchParams(window.location.search);
-    this.trackingFields.forEach((field) => {
-      const input = form.elements[field];
-      const value = params.get(field);
-      if (input && value) {
-        input.value = value;
+const STREAM_CODE = 'kxgy1';
+const OFFER_ID = '34045';
+const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
+const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
+const SUCCESS_PAGE = '/hondrovix/successhondrovix.html';
+const FALLBACK_TOKEN = 'MMQWNGFJYTCTZWU1MC00MDZMLTKZZDKTODY4ZGEWNGM3NGNM';
+
+function getToken() {
+  return (process.env.DRCASH_TOKEN || FALLBACK_TOKEN).trim();
+}
+
+function getClientIp(req) {
+  const forwarded = req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded.trim() !== '') {
+    return forwarded.split(',')[0].trim();
+  }
+  const realIp = req.headers['x-real-ip'];
+  if (typeof realIp === 'string' && realIp.trim() !== '') {
+    return realIp.trim();
+  }
+  return req.socket?.remoteAddress || '';
+}
+
+function getSafeReferer(req) {
+  const referer = req.headers.referer || '';
+  if (!referer || referer.includes('/api/hondrovix')) {
+    return '/index.html';
+  }
+  return referer;
+}
+
+function pickParam(body, primary, fallback) {
+  const primaryVal = typeof body[primary] === 'string' ? body[primary].trim() : '';
+  if (primaryVal) return primaryVal;
+  const fallbackVal = typeof body[fallback] === 'string' ? body[fallback].trim() : '';
+  return fallbackVal;
+}
+
+function parseBody(req) {
+  if (req.body && typeof req.body === 'object') {
+    return req.body;
+  }
+  if (typeof req.body === 'string') {
+    const trimmed = req.body.trim();
+    if (trimmed.startsWith('{')) {
+      try {
+        return JSON.parse(trimmed);
+      } catch {
+        return {};
       }
+    }
+    return Object.fromEntries(new URLSearchParams(trimmed));
+  }
+  return {};
+}
+
+function redirect(res, location) {
+  res.statusCode = 302;
+  res.setHeader('Location', location);
+  res.end();
+}
+
+async function postJson(url, payload, token) {
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(15000),
     });
 
-    if (form.elements.url) {
-      form.elements.url.value = window.location.href;
-    }
-  },
+    const text = await response.text();
+    return { httpCode: response.status, body: text };
+  } catch {
+    return { httpCode: 0, body: '' };
+  }
+}
 
-  validate(form) {
-    const name = (form.elements.name?.value || '').trim();
-    const phoneDigits = (form.elements.phone?.value || '').replace(/\D+/g, '');
+async function sendLeadToDrCash(payload, token) {
+  const endpoints = [DRCASH_ENDPOINT, DRCASH_FALLBACK_ENDPOINT];
 
-    if (name.length < 2) {
-      return 'Wpisz swoje imię i nazwisko (minimum 2 znaki).';
-    }
-
-    if (phoneDigits.length < 8) {
-      return 'Wpisz prawidłowy numer telefonu.';
-    }
-
-    return '';
-  },
-
-  getUrlErrorMessage() {
-    const errorCode = new URLSearchParams(window.location.search).get('error');
-    if (!errorCode) return '';
-
-    const messages = {
-      token: 'Nieprawidłowy lub nieskonfigurowany token API.',
-      offer: 'Brak kodu oferty/stream.',
-      name: 'Wpisz prawidłowe imię i nazwisko.',
-      phone: 'Wpisz prawidłowy numer telefonu.',
-    };
-
-    return messages[errorCode] || 'Wystąpił błąd podczas wysyłania zamówienia.';
-  },
-};
-
-document.addEventListener('DOMContentLoaded', () => {
-  const forms = document.querySelectorAll('.js-order-form');
-  if (!forms.length) return;
-
-  const urlError = HondrovixForm.getUrlErrorMessage();
-
-  forms.forEach((form) => {
-    const card = form.closest('.order-form-card');
-    const errorBox = card ? card.querySelector('.js-order-error') : null;
-    const submitBtn = form.querySelector('.order-form__submit');
-
-    HondrovixForm.populateTracking(form);
-
-    if (urlError && errorBox) {
-      errorBox.textContent = urlError;
-    }
-
-    form.addEventListener('submit', (event) => {
-      if (errorBox) {
-        errorBox.textContent = '';
-      }
-
-      const validationError = HondrovixForm.validate(form);
-      if (validationError) {
-        event.preventDefault();
-        if (errorBox) {
-          errorBox.textContent = validationError;
+  for (const endpoint of endpoints) {
+    const response = await postJson(endpoint, payload, token);
+    if (response.httpCode >= 200 && response.httpCode < 300 && response.body !== '') {
+      try {
+        const decoded = JSON.parse(response.body);
+        if (decoded && !decoded.error && decoded.message !== 'error') {
+          return {
+            ok: true,
+            uuid: String(decoded.uuid || decoded.id || ''),
+          };
         }
-        return;
+      } catch {
+        // Ignora resposta JSON inválida e tenta o próximo endpoint
       }
+    }
+  }
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-      }
-    });
-  });
-});
+  return { ok: false, uuid: '' };
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+module.exports = async function handler(req, res) {
+  if (req.method === 'GET') {
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(
+      `<h3>Health check — dr.cash</h3>` +
+        `Offer ID: ${OFFER_ID}<br>` +
+        `Stream code: ${STREAM_CODE}<br>` +
+        `Endpoint: ${DRCASH_ENDPOINT}<br>` +
+        `Runtime: Node.js ${process.version}<br>`
+    );
+    return;
+  }
+
+  if (req.method !== 'POST') {
+    res.statusCode = 405;
+    res.setHeader('Allow', 'GET, POST');
+    res.end('Method Not Allowed');
+    return;
+  }
+
+  const body = parseBody(req);
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
+  const streamCode =
+    (typeof body.stream_code === 'string' ? body.stream_code.trim() : '') || STREAM_CODE;
+  const token = getToken();
+
+  const referer = getSafeReferer(req);
+  const separator = referer.includes('?') ? '&' : '?';
+
+  if (!token) {
+    redirect(res, `${referer}${separator}error=token`);
+    return;
+  }
+
+  if (!streamCode) {
+    redirect(res, `${referer}${separator}error=offer`);
+    return;
+  }
+
+  const phoneDigits = phone.replace(/\D+/g, '');
+  if (phoneDigits.length < 8) {
+    redirect(res, `${referer}${separator}error=phone`);
+    return;
+  }
+
+  if (name.length < 2) {
+    redirect(res, `${referer}${separator}error=name`);
+    return;
+  }
+
+  const payload = {
+    stream_code: streamCode,
+    client: {
+      phone,
+      name,
+      ip: getClientIp(req),
+    },
+    sub1: pickParam(body, 'sub1', 'utm_source'),
+    sub2: pickParam(body, 'sub2', 'utm_medium'),
+    sub3: pickParam(body, 'sub3', 'utm_campaign'),
+    sub4: pickParam(body, 'sub4', 'utm_content'),
+    sub5: pickParam(body, 'sub5', 'utm_term'),
+  };
+
+  let orderUuid = '';
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const result = await sendLeadToDrCash(payload, token);
+    if (result.ok) {
+      orderUuid = result.uuid;
+      break;
+    }
+    if (attempt < 2) {
+      await sleep(2000);
+    }
+  }
+
+  const queryParams = new URLSearchParams();
+  if (name) queryParams.set('name', name);
+  if (orderUuid) queryParams.set('order', orderUuid);
+
+  const queryString = queryParams.toString();
+  redirect(res, queryString ? `${SUCCESS_PAGE}?${queryString}` : SUCCESS_PAGE);
+};
