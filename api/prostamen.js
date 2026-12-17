@@ -32,7 +32,7 @@ function getClientIp(req) {
 function getSafeReferer(req) {
   const referer = req.headers.referer || '';
   if (!referer || referer.includes('/api/prostamen')) {
-    return '/prostamen.html';
+    return '/prostamen';
   }
   return referer;
 }
