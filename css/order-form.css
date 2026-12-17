@@ -289,3 +289,62 @@
     gap: 10px;
   }
 }
+
+/* Compact Hero Promo Ticket (same background as product) */
+.promo-ticket-container--hero {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 24px;
+}
+
+.promo-ticket--hero {
+  padding: 14px 20px;
+}
+
+@media (max-width: 860px) {
+  .promo-ticket-container--hero {
+    padding: 0 16px;
+    margin-bottom: 16px;
+  }
+
+  .promo-ticket--hero {
+    flex-direction: row;
+    text-align: left;
+    padding: 10px 12px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .promo-ticket--hero .promo-ticket__left {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .promo-ticket--hero .promo-ticket__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .promo-ticket--hero .promo-ticket__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .promo-ticket--hero .promo-ticket__title {
+    font-size: 13px;
+    line-height: 1.25;
+    margin-bottom: 2px;
+  }
+
+  .promo-ticket--hero .promo-ticket__text {
+    font-size: 11.5px;
+    line-height: 1.3;
+  }
+
+  .promo-ticket--hero .promo-ticket__badge {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+}
