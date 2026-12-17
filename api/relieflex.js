@@ -3,14 +3,14 @@
 /**
  * Vercel Serverless Function: envia leads para a plataforma dr.cash (API v1/order)
  * e redireciona para a página de obrigado.
- * Oferta: 34045 | Stream code: kxgy1
+ * Oferta: 29691 | Stream code: xprns
  */
 
-const STREAM_CODE = 'kxgy1';
-const OFFER_ID = '34045';
+const STREAM_CODE = 'xprns';
+const OFFER_ID = '29691';
 const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
 const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
-const SUCCESS_PAGE = '/hondrovix/successhondrovix.html';
+const SUCCESS_PAGE = '/relieflex/successrelieflex.html';
 const FALLBACK_TOKEN = 'MMQWNGFJYTCTZWU1MC00MDZMLTKZZDKTODY4ZGEWNGM3NGNM';
 
 function getToken() {
@@ -31,8 +31,8 @@ function getClientIp(req) {
 
 function getSafeReferer(req) {
   const referer = req.headers.referer || '';
-  if (!referer || referer.includes('/api/hondrovix')) {
-    return '/index.html';
+  if (!referer || referer.includes('/api/relieflex')) {
+    return '/relieflex';
   }
   return referer;
 }
