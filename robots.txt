@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /hondrovix/Hondrovix.php
 Disallow: /hondrovix/successhondrovix.html
+Disallow: /prostamen/successprostamen.html
 
 Sitemap: https://smartonlinebuyworld.com/sitemap.xml
