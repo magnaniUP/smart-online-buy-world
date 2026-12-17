@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/prostamen/", "destination": "/prostamen.html" },
+    { "source": "/mellowzen/", "destination": "/mellowzen.html" },
+    { "source": "/relieflex/", "destination": "/relieflex.html" }
+  ]
+}
