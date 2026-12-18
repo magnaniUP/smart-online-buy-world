@@ -1,6 +1,27 @@
 {
   "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noai, noimageai" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/((?!api/block).*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(gptbot|chatgpt-user|oai-searchbot|claudebot|claude-web|anthropic-ai|ccbot|google-extended|bytespider|perplexitybot|perplexity-user|omgilibot|diffbot|cohere-ai|imagesiftbot|httrack|webcopier|sitesucker|teleport|offline explorer|scrapy|python-requests|aiohttp|go-http-client|curl/|wget/|copy\\.ai).*"
+        }
+      ],
+      "destination": "/api/block"
+    },
     { "source": "/prostamen/", "destination": "/prostamen.html" },
     { "source": "/mellowzen/", "destination": "/mellowzen.html" },
     { "source": "/relieflex/", "destination": "/relieflex.html" }
