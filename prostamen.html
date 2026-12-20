@@ -22,7 +22,7 @@
   <meta property="og:locale" content="pl_PL">
   <meta property="og:site_name" content="Smart Online Buy World — ProstaMen+ Polska">
   <meta property="og:title" content="ProstaMen+ (Vitaldrop, 30 kapsułek) — Witalność, Prostata i Testosteron | 0 zł (zamiast 198 zł)">
-  <meta property="og:description" content="Odbierz darmową próbkę ProstaMen+ za 0 zł zamiast 198 zł: kompleks naturalnych ekstraktów (buzdyganek naziemny, cynk, L-arginina, żeń-szeń) wspierający męską energię, prawidłowy poziom testosteronu i komfort układu moczowego.">
+  <meta property="og:description" content="Odbierz promocyjne opakowanie ProstaMen+ za 0 zł zamiast 198 zł: kompleks naturalnych składników (witamina E, imbir, hibiskus, cynk) wspierający męską energię, prawidłowy poziom testosteronu i komfort układu moczowego.">
   <meta property="og:url" content="https://smartonlinebuyworld.com/prostamen">
   <meta property="og:image" content="https://smartonlinebuyworld.com/assets/images/prostamen-plus.png">
   <meta property="og:image:secure_url" content="https://smartonlinebuyworld.com/assets/images/prostamen-plus.png">
@@ -95,7 +95,7 @@
         "image": [
           "https://smartonlinebuyworld.com/assets/images/prostamen-plus.png"
         ],
-        "description": "ProstaMen+ marki Vitaldrop to suplement diety w kapsułkach (30 sztuk) oparty na naturalnych ekstraktach: buzdyganku naziemnym, cynku, L-argininie i ekstrakcie z żeń-szenia. Pomaga w utrzymaniu prawidłowego poziomu testosteronu, wspiera komfort prostaty, krążenie oraz codzienną energię i męską witalność.",
+        "description": "ProstaMen+ marki Vitaldrop to suplement diety w kapsułkach (30 sztuk) oparty na 4 składnikach aktywnych: witaminie E, ekstrakcie z imbiru, ekstrakcie z hibiskusa i cynku. Pomaga w utrzymaniu prawidłowego poziomu testosteronu, wspiera komfort prostaty, krążenie oraz codzienną energię i męską witalność.",
         "category": "Zdrowie Mężczyzn i Suplementy Diety",
         "brand": {
           "@type": "Brand",
@@ -179,7 +179,7 @@
             "name": "Jakie składniki zawiera ProstaMen+?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Formuła ProstaMen+ łączy naturalne składniki aktywne: buzdyganek naziemny (Tribulus terrestris), cynk, L-argininę oraz ekstrakt z żeń-szenia."
+              "text": "Formuła ProstaMen+ łączy 4 starannie dobrane składniki aktywne: witaminę E, ekstrakt z imbiru, ekstrakt z hibiskusa oraz cynk."
             }
           },
           {
@@ -213,6 +213,7 @@
   <link rel="stylesheet" href="css/cta-final.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/order-form.css">
+  <link rel="stylesheet" href="css/prostamen-minimal.css">
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -228,7 +229,7 @@
     gtag('config', 'AW-17600513879');
   </script>
 </head>
-<body>
+<body class="prostamen-minimal">
   <header class="site-header" id="top">
     <div class="header-container">
       <a href="#top" class="brand-logo" aria-label="ProstaMen+ Polska — Powrót na górę strony">
@@ -268,6 +269,7 @@
             <a href="#faq" class="nav-link">FAQ</a>
           </li>
         </ul>
+        <a href="#acquisto" class="header-cta">Zamów za 0 zł</a>
       </nav>
     </div>
   </header>
@@ -280,31 +282,8 @@
       itemscope
       itemtype="https://schema.org/Product"
     >
-      <div class="promo-ticket-container promo-ticket-container--hero" aria-label="Oferta specjalna 0 zł">
-        <div class="promo-ticket promo-ticket--hero">
-          <div class="promo-ticket__left">
-            <div class="promo-ticket__icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.59 13.41L13.42 20.58C13.05 20.95 12.6 21.16 12.12 21.16C11.64 21.16 11.19 20.95 10.82 20.58L2 11.76V2H11.76L20.59 10.83C21.37 11.61 21.37 12.63 20.59 13.41Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="promo-ticket__content">
-              <p class="promo-ticket__title">
-                Oferta Specjalna w Polsce: ProstaMen+ za 0 zł (zamiast 198 zł)!
-              </p>
-              <p class="promo-ticket__text">
-                Skorzystaj z promocji, zanim partia zostanie wyprzedana — potwierdzenie wysyłki telefonicznie.
-              </p>
-            </div>
-          </div>
-          <span class="promo-ticket__badge">0 zł (-100%)</span>
-        </div>
-      </div>
-
       <div class="hero-container">
         <div class="hero-media">
-          <div class="hero-media__circle" aria-hidden="true"></div>
           <img
             src="assets/images/prostamen-plus.png"
             alt="Vitaldrop ProstaMen+ Food Supplement 30 Capsules — suplement diety dla mężczyzn"
@@ -313,11 +292,32 @@
             height="420"
             itemprop="image"
           >
+          <ul class="hero-trust-pills" aria-label="Główne zalety oferty">
+            <li class="hero-trust-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>100% dyskretna paczka</span>
+            </li>
+            <li class="hero-trust-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>30 kapsułek • 30 dni</span>
+            </li>
+            <li class="hero-trust-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Bez przedpłaty</span>
+            </li>
+          </ul>
         </div>
 
         <div class="hero-content">
+          <p class="hero-rating">
+            <span class="hero-rating__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span>4,9/5 • Ponad 2 400 opinii w Polsce</span>
+          </p>
           <span class="hero-badge">Vitaldrop • Suplement diety • 30 kapsułek</span>
-          <h1 id="hero-product-title" class="hero-title" itemprop="name">ProstaMen+</h1>
+          <h1 id="hero-product-title" class="hero-title" itemprop="name">ProstaMen+: odzyskaj spokojne noce, energię i męską pewność siebie.</h1>
+          <p class="hero-lead">
+            Budzisz się w nocy po kilka razy, w dzień brakuje Ci sił, a każdą trasę planujesz pod kątem najbliższej toalety? Zadbaj o komfort prostaty i prawidłowy poziom testosteronu — zanim codzienny dyskomfort odbierze Ci resztę spokoju.
+          </p>
 
           <div
             class="hero-price hero-price-promo"
@@ -428,22 +428,48 @@
           </ol>
         </nav>
 
+        <span class="section-eyebrow">Problem</span>
         <h2 id="description-title" class="description-title">
-          ProstaMen+: naturalne wsparcie męskiej witalności, energii i komfortu prostaty
+          Znasz ten scenariusz? Nie musisz się do niego przyzwyczajać.
         </h2>
         <p class="description-text">
-          <strong>ProstaMen+ (Vitaldrop Food Supplement, 30 kapsułek)</strong> to suplement diety opracowany z myślą o mężczyznach, którzy chcą zadbać o prawidłowy poziom testosteronu, prawidłowe funkcjonowanie układu moczowego oraz codzienną energię i pewność siebie.<br>
-          Po 30. i 40. roku życia naturalna witalność stopniowo maleje, co może objawiać się szybszym zmęczeniem, spadkiem motywacji oraz obniżonym komfortem życia intymnego.
+          Wielu mężczyzn po 35. i 40. roku życia zaczyna traktować ciągłe zmęczenie, przerwany sen i dyskomfort jako „normalny objaw wieku”. Prawda jest inna — to cichy sygnał, że Twój organizm potrzebuje realnego wsparcia, zanim odbierze Ci radość z codziennego życia.
         </p>
-        <p class="description-text">
-          Regularna suplementacja kapsułkami ProstaMen+ wspiera naturalną równowagę hormonalną, prawidłowe krążenie krwi i wydolność organizmu, pomagając zachować aktywność, siłę i dobre samopoczucie każdego dnia.
-        </p>
+
+        <ul class="story-pain-list">
+          <li class="story-pain-item">
+            <span class="story-pain-num">01</span>
+            <strong>Przerywany sen o 2:00 i 4:00 nad ranem</strong>
+            Kolejne nocne wstawanie, trudność z ponownym zaśnięciem i poranek, w którym budzisz się bardziej wyczerpany niż wieczorem.
+          </li>
+          <li class="story-pain-item">
+            <span class="story-pain-num">02</span>
+            <strong>Ciągłe planowanie dnia pod toaletę</strong>
+            Długa podróż autem, ważne spotkanie czy wyjście z bliskimi zamiast swobody zamienia się w ciągłe napięcie i szukanie wyjścia.
+          </li>
+          <li class="story-pain-item">
+            <span class="story-pain-num">03</span>
+            <strong>Uczucie ciągłej presji i dyskomfortu</strong>
+            To uciążliwe wrażenie niepełnego komfortu, które nie daje o sobie zapomnieć i krok po kroku odbiera skupienie oraz spokój.
+          </li>
+          <li class="story-pain-item">
+            <span class="story-pain-num">04</span>
+            <strong>Spadek energii i męskiego napędu</strong>
+            Obniżona witalność sprawia, że coraz częściej odpuszczasz aktywność, szybciej się męczysz i czujesz, że tracisz dawną pewność siebie.
+          </li>
+        </ul>
+
+        <div class="story-callout">
+          <strong>Dlaczego mężczyźni tak często zwlekają?</strong> Wstyd, brak czasu i obawa przed krępującymi sytuacjami sprawiają, że wielu mężczyzn po prostu zaciska zęby i liczy, że „samo przejdzie”. Tymczasem zmęczenie i dyskomfort narastają z każdym miesiącem.<br><br>
+          <strong>ProstaMen+ (Vitaldrop, 30 kapsułek)</strong> pozwala zadbać o siebie w pełnym komforcie i dyskrecji domowego zacisza. Formuła łączy <strong>Witaminę E, Imbir, Hibiskus i Cynk</strong> — wspierając komfort układu moczowego, krążenie w obrębie miednicy oraz prawidłowy poziom testosteronu.
+        </div>
       </div>
     </section>
 
     <section class="specialist-section" aria-labelledby="specialist-title">
       <div class="specialist-container">
-        <h2 id="specialist-title" class="specialist-title">Opinia specjalisty</h2>
+        <span class="section-eyebrow">Opinia eksperta</span>
+        <h2 id="specialist-title" class="specialist-title">Dlaczego kompleksowe wsparcie ma znaczenie</h2>
 
         <article class="specialist-card">
           <div class="specialist-media">
@@ -469,7 +495,7 @@
             </svg>
 
             <blockquote class="specialist-quote">
-              Po 35. roku życia wielu mężczyzn zauważa spadek energii i gorszą regenerację. Zrównoważony skład suplementu diety ProstaMen+ z cynkiem, L-argininą i ekstraktami roślinnymi stanowi praktyczne wsparcie dla utrzymania prawidłowego poziomu testosteronu, sprawności oraz komfortu prostaty.
+              Mężczyźni często odkładają troskę o swoje samopoczucie, bo krępują się rozmawiać o nocnym wstawaniu czy spadku formy. Tymczasem połączenie cynku, witaminy E, imbiru i hibiskusa w ProstaMen+ to przemyślane wsparcie dla prawidłowego poziomu testosteronu, mikrokrążenia w obrębie miednicy oraz codziennego komfortu układu moczowego.
             </blockquote>
 
             <div class="specialist-meta">
@@ -483,6 +509,7 @@
 
     <section class="ingredients-section" id="wlasciwosci" aria-labelledby="properties-title">
       <div class="ingredients-container">
+        <span class="section-eyebrow">Korzyści</span>
         <h2 id="properties-title" class="ingredients-title">Kluczowe właściwości ProstaMen+</h2>
         <p class="ingredients-intro">
           ProstaMen+ bazuje na kompleksie naturalnych ekstraktów roślinnych, aminokwasów i minerałów wspierających męską sprawność, testosteron i zdrowie prostaty.
@@ -526,7 +553,7 @@
           <li class="ingredient-item">
             <div class="ingredient-media">
               <img
-                src="assets/images/prostamen-prostate.jpg"
+                src="assets/images/prostamen-prostate.jpg?v=2"
                 alt="Vitaldrop ProstaMen+ — wsparcie układu moczowego i komfortu prostaty"
                 class="ingredient-media__img"
                 width="138"
@@ -562,26 +589,61 @@
 
     <section class="ingredients-section" id="ingredienti" aria-labelledby="ingredients-title">
       <div class="ingredients-container">
+        <span class="section-eyebrow">Formuła</span>
         <h2 id="ingredients-title" class="ingredients-title">Składniki aktywne ProstaMen+</h2>
         <p class="ingredients-intro">
-          Poznaj naturalne składniki zawarte w kapsułkach ProstaMen+ (30 kapsułek), które kompleksowo wspierają zdrowie mężczyzn:
+          Poznaj 4 naturalne składniki zawarte w kapsułkach ProstaMen+, które kompleksowo wspierają męski komfort, krążenie i witalność:
         </p>
 
         <ul class="ingredients-grid">
           <li class="ingredient-item">
             <div class="ingredient-media">
               <img
-                src="assets/images/ingrediente-tribulus.jpg"
-                alt="Buzdyganek naziemny (Tribulus terrestris) w suplemencie ProstaMen+"
+                src="assets/images/ingrediente-witamina-e.jpg"
+                alt="Witamina E w kapsułkach ProstaMen+"
                 class="ingredient-media__img"
                 width="138"
                 height="138"
                 loading="lazy"
               >
             </div>
-            <p class="ingredient-name">Buzdyganek naziemny</p>
+            <p class="ingredient-name">Witamina E</p>
             <p class="ingredient-desc">
-              Naturalny ekstrakt roślinny ceniony za wsparcie męskiej witalności, energii oraz naturalnej sprawności.
+              Silny przeciwutleniacz, który pomaga chronić komórki przed stresem oksydacyjnym oraz wspiera prawidłową kondycję i regenerację tkanek.
+            </p>
+          </li>
+
+          <li class="ingredient-item">
+            <div class="ingredient-media">
+              <img
+                src="assets/images/ingrediente-imbir.jpg"
+                alt="Ekstrakt z imbiru w suplemencie ProstaMen+"
+                class="ingredient-media__img"
+                width="138"
+                height="138"
+                loading="lazy"
+              >
+            </div>
+            <p class="ingredient-name">Ekstrakt z imbiru</p>
+            <p class="ingredient-desc">
+              Bogaty w naturalne związki aktywne wspierające prawidłowe mikrokrążenie w obrębie miednicy oraz codzienny komfort i witalność.
+            </p>
+          </li>
+
+          <li class="ingredient-item">
+            <div class="ingredient-media">
+              <img
+                src="assets/images/ingrediente-hibiskus.jpg"
+                alt="Ekstrakt z hibiskusa w suplemencie ProstaMen+"
+                class="ingredient-media__img"
+                width="138"
+                height="138"
+                loading="lazy"
+              >
+            </div>
+            <p class="ingredient-name">Ekstrakt z hibiskusa</p>
+            <p class="ingredient-desc">
+              Wspiera elastyczność naczyń krwionośnych, prawidłową gospodarkę płynami oraz komfortowe funkcjonowanie układu moczowego.
             </p>
           </li>
 
@@ -598,41 +660,7 @@
             </div>
             <p class="ingredient-name">Cynk</p>
             <p class="ingredient-desc">
-              Kluczowy minerał pomagający w utrzymaniu prawidłowego poziomu testosteronu we krwi, płodności oraz kondycji skóry, włosów i paznokci.
-            </p>
-          </li>
-
-          <li class="ingredient-item">
-            <div class="ingredient-media">
-              <img
-                src="assets/images/ingrediente-l-arginine.jpg"
-                alt="L-arginina w suplemencie ProstaMen+"
-                class="ingredient-media__img"
-                width="138"
-                height="138"
-                loading="lazy"
-              >
-            </div>
-            <p class="ingredient-name">L-arginina</p>
-            <p class="ingredient-desc">
-              Aminokwas wspierający prawidłowe krążenie krwi, wydolność fizyczną oraz regenerację mięśni po wysiłku.
-            </p>
-          </li>
-
-          <li class="ingredient-item">
-            <div class="ingredient-media">
-              <img
-                src="assets/images/ingrediente-ginseng.jpg"
-                alt="Ekstrakt z żeń-szenia w suplemencie ProstaMen+"
-                class="ingredient-media__img"
-                width="138"
-                height="138"
-                loading="lazy"
-              >
-            </div>
-            <p class="ingredient-name">Ekstrakt z żeń-szenia</p>
-            <p class="ingredient-desc">
-              Adaptogen wzmacniający witalność, odporność na zmęczenie oraz codzienną sprawność i dobre samopoczucie mężczyzn.
+              Kluczowy minerał pomagający w utrzymaniu prawidłowego poziomu testosteronu we krwi, płodności oraz prawidłowych funkcji rozrodczych.
             </p>
           </li>
         </ul>
@@ -650,6 +678,7 @@
 
     <section class="comparison-section" aria-labelledby="comparison-title">
       <div class="comparison-container">
+        <span class="section-eyebrow">Porównanie</span>
         <h2 id="comparison-title" class="comparison-title">Porównanie: ProstaMen+ a zwykłe preparaty</h2>
         <p class="comparison-intro">
           Zobacz, czym suplement diety ProstaMen+ wyróżnia się na tle standardowych produktów dla mężczyzn:
@@ -688,7 +717,7 @@
                 </td>
               </tr>
               <tr>
-                <th scope="row">Naturalne ekstrakty (Buzdyganek, Żeń-szeń, Cynk)</th>
+                <th scope="row">Naturalne składniki (Witamina E, Imbir, Hibiskus, Cynk)</th>
                 <td class="is-featured">
                   <span class="status-mark status-mark--yes" aria-hidden="true">&#10003;</span>
                   <span class="sr-only">Tak</span>
@@ -718,14 +747,14 @@
                 </td>
               </tr>
               <tr>
-                <th scope="row">Płatność przy odbiorze w Polsce</th>
+                <th scope="row">Darmowe opakowanie promocyjne (0 zł)</th>
                 <td class="is-featured">
                   <span class="status-mark status-mark--yes" aria-hidden="true">&#10003;</span>
                   <span class="sr-only">Tak</span>
                 </td>
                 <td>
-                  <span class="status-mark status-mark--yes" aria-hidden="true">&#10003;</span>
-                  <span class="sr-only">Tak</span>
+                  <span class="status-mark status-mark--no" aria-hidden="true">&#10005;</span>
+                  <span class="sr-only">Nie</span>
                 </td>
                 <td>
                   <span class="status-mark status-mark--no" aria-hidden="true">&#10005;</span>
@@ -740,24 +769,43 @@
 
     <section class="how-it-works-section" id="come-funziona" aria-labelledby="how-it-works-title">
       <div class="how-it-works-container">
-        <h2 id="how-it-works-title" class="how-it-works-title">Jak działa ProstaMen+ w 3 etapach?</h2>
+        <span class="section-eyebrow">Proces</span>
+        <h2 id="how-it-works-title" class="how-it-works-title">Jak zmienia się Twój dzień w 3 etapach</h2>
         <p class="how-it-works-text">
-          Formuła <strong>Vitaldrop ProstaMen+</strong> została zaprojektowana tak, aby działać stopniowo i kompleksowo na męski organizm:
+          Regularna suplementacja <strong>ProstaMen+</strong> została zaprojektowana tak, aby krok po kroku przywracać komfort, spokojniejszy sen i męską witalność:
         </p>
-        <p class="how-it-works-text">
-          <strong>Etap 1 — Przed rozpoczęciem suplementacji:</strong> odczuwalne zmęczenie, brak energii i spadek pewności siebie związane z obniżoną witalnością organizmu.
-        </p>
-        <p class="how-it-works-text">
-          <strong>Etap 2 — W trakcie stosowania:</strong> wsparcie krążenia, lepsze samopoczucie oraz wyraźny przypływ sił witalnych i motywacji w ciągu dnia.
-        </p>
-        <p class="how-it-works-text">
-          <strong>Etap 3 — Po pełnej kuracji:</strong> stabilna kondycja, większy komfort w życiu intymnym, wsparcie układu moczowego oraz energia nawet po 40. roku życia.
-        </p>
+
+        <div class="story-steps">
+          <div class="story-step">
+            <span class="story-step__tag">Etap 1 • Pierwsze dni</span>
+            <h3 class="story-step__title">Zatrzymanie błędnego koła zmęczenia</h3>
+            <p class="story-step__desc">
+              Organizm otrzymuje skoncentrowaną porcję witaminy E, imbiru, hibiskusa i cynku, wspierając naturalne krążenie i regenerację po miesiącach niedosypiania.
+            </p>
+          </div>
+
+          <div class="story-step">
+            <span class="story-step__tag">Etap 2 • Kolejne tygodnie</span>
+            <h3 class="story-step__title">Spokojniejsze noce i większa swoboda</h3>
+            <p class="story-step__desc">
+              Wsparcie komfortu układu moczowego pozwala odzyskać kontrolę nad planem dnia — bez ciągłego napięcia i szukania najbliższej toalety.
+            </p>
+          </div>
+
+          <div class="story-step">
+            <span class="story-step__tag">Etap 3 • Pełna kuracja 30 dni</span>
+            <h3 class="story-step__title">Powrót energii i pewności siebie</h3>
+            <p class="story-step__desc">
+              Prawidłowy poziom testosteronu, lepsza wytrzymałość i komfort prostaty przekładają się na wyraźnie wyższą jakość życia na co dzień i w sferze intymnej.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="reviews-section" id="recensioni" aria-labelledby="reviews-title">
       <div class="reviews-container">
+        <span class="section-eyebrow">Opinie</span>
         <h2 id="reviews-title" class="reviews-title">Opinie klientów z Polski</h2>
         <p class="reviews-intro">
           Sprawdź, jak mężczyźni w całej Polsce oceniają codzienne stosowanie suplementu diety ProstaMen+ (30 kapsułek).
@@ -1136,251 +1184,9 @@
       </div>
     </section>
 
-    <section class="other-products-section" id="inne-produkty" aria-labelledby="other-products-title">
-      <div class="other-products-container">
-        <h2 id="other-products-title" class="other-products-title">Inne polecane produkty</h2>
-
-        <div class="other-products-grid" id="other-products-track">
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/colladiox-pro.png"
-                alt="Colladiox Pro — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Colladiox Pro</h3>
-              <div class="product-card__prices">
-                <span class="product-price-new product-price-free">Gratis</span>
-              </div>
-              <a
-                href="https://pl8.doctornutrifix.com/?utm_source=5745"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/relieflex.png"
-                alt="RelieFlex — maść na mięśnie i stawy"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">RelieFlex</h3>
-              <div class="product-card__prices">
-                <span class="product-price-new product-price-free">Gratis</span>
-              </div>
-              <a
-                href="https://pl7.doctorwellnesslab.com/?utm_source=5747"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/cardiotonus.webp"
-                alt="Cardiotonus — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Cardiotonus</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">318 PLN</span>
-                <span class="product-price-new">159 PLN</span>
-              </div>
-              <a
-                href="https://pl4.doctorhealthpro.com/?utm_source=5749"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/forceflex.png"
-                alt="ForceFlex — suplement diety na stawy"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">ForceFlex</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">299 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://pl3.doctorwellnesslab.com/?utm_source=5751"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/endoclean.webp"
-                alt="EndoClean — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">EndoClean</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">299 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://pl4.doctorvitalcare.com/?utm_source=5753"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/cardionil.png"
-                alt="Cardionil — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Cardionil</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">299 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://pl3.doctorbodyfuel.com/?utm_source=5755"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/aurivit.png"
-                alt="Aurivit — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Aurivit</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">198 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://9vgrg.doctornroman.com/l"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/urigan.png"
-                alt="Urigan — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Urigan</h3>
-              <div class="product-card__prices">
-                <span class="product-price-new product-price-free">Gratis</span>
-              </div>
-              <a
-                href="https://4f4rt.doctortraffox.com/l"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="products-slider-controls">
-          <button type="button" class="slider-btn slider-btn--prev" aria-label="Poprzedni produkt">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-          <div class="slider-dots" aria-label="Nawigacja po produktach"></div>
-          <button type="button" class="slider-btn slider-btn--next" aria-label="Następny produkt">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <section class="faq-section" id="faq" aria-labelledby="faq-title">
       <div class="faq-container">
+        <span class="section-eyebrow">FAQ</span>
         <h2 id="faq-title" class="faq-title">Najczęstsze pytania o ProstaMen+</h2>
 
         <div class="faq-list">
@@ -1459,7 +1265,7 @@
             >
               <div class="faq-panel__inner">
                 <p class="faq-answer">
-                  Formuła ProstaMen+ łączy naturalne składniki aktywne: buzdyganek naziemny (Tribulus terrestris), cynk, L-argininę oraz ekstrakt z żeń-szenia.
+                  Formuła ProstaMen+ łączy 4 starannie dobrane składniki aktywne: witaminę E, ekstrakt z imbiru, ekstrakt z hibiskusa oraz cynk.
                 </p>
               </div>
             </div>
@@ -1510,10 +1316,10 @@
 
             <div class="cta-final-copy">
               <h2 id="cta-final-title" class="cta-final-title">
-                Zamów ProstaMen+ już dziś za 0 zł!
+                Nie odkładaj spokojnych nocy na kolejny miesiąc — odbierz ProstaMen+ za 0 zł!
               </h2>
               <p class="cta-final-text">
-                Zamów oryginalny suplement Vitaldrop ProstaMen+ (30 kapsułek) w promocji za 0 zł (zamiast 198 zł) z szybką dostawą w Polsce.
+                Zostaw numer telefonu poniżej, aby zarezerwować promocyjne opakowanie Vitaldrop ProstaMen+ (30 kapsułek) za 0 zł zamiast 198 zł. Bez przedpłaty — konsultant potwierdzi wysyłkę telefonicznie.
               </p>
               <div class="cta-final-price-row">
                 <span class="hero-price__old" aria-label="Poprzednia cena 198,00 PLN">198,00 zł</span>
