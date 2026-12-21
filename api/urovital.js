@@ -1,22 +1,29 @@
 'use strict';
 
 /**
- * Vercel Serverless Function: envia leads Urovital para a plataforma dr.cash (API v1/order)
+ * Vercel Serverless Function: envia leads Urovital para a plataforma EZaff (https://api.ezaff.com/send)
  * e redireciona para a página de obrigado.
  */
 
-const STREAM_CODE = (process.env.UROVITAL_STREAM_CODE || '').trim();
-const OFFER_ID = (process.env.UROVITAL_OFFER_ID || '').trim();
-const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
-const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
+const OFFER_ID = (process.env.UROVITAL_OFFER_ID || '2891').trim();
+const PUBLISHER_ID = (process.env.EZAFF_PUBLISHER_ID || '2829').trim();
+const FALLBACK_API_KEY = '1b358c2bb7';
+const EZAFF_ENDPOINT = 'https://api.ezaff.com/send';
 const SUCCESS_PAGE = '/urovital/successurovital.html';
-const FALLBACK_TOKEN = 'MMQWNGFJYTCTZWU1MC00MDZMLTKZZDKTODY4ZGEWNGM3NGNM';
 
-function getToken() {
-  return (process.env.DRCASH_TOKEN || FALLBACK_TOKEN).trim();
+function getApiKey() {
+  return (process.env.EZAFF_API_KEY || FALLBACK_API_KEY).trim();
+}
+
+function onlyAz(value) {
+  return String(value || '').replace(/[^\s\p{L}\p{N}_:,-.]+/gu, '').trim();
 }
 
 function getClientIp(req) {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim() !== '') {
+    return cfIp.trim();
+  }
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim() !== '') {
     return forwarded.split(',')[0].trim();
@@ -36,11 +43,12 @@ function getSafeReferer(req) {
   return referer;
 }
 
-function pickParam(body, primary, fallback) {
-  const primaryVal = typeof body[primary] === 'string' ? body[primary].trim() : '';
-  if (primaryVal) return primaryVal;
-  const fallbackVal = typeof body[fallback] === 'string' ? body[fallback].trim() : '';
-  return fallbackVal;
+function pickParam(body, ...keys) {
+  for (const key of keys) {
+    const val = typeof body[key] === 'string' ? body[key].trim() : '';
+    if (val) return val;
+  }
+  return '';
 }
 
 function parseBody(req) {
@@ -67,16 +75,19 @@ function redirect(res, location) {
   res.end();
 }
 
-async function postJson(url, payload, token) {
+async function postForm(url, payload) {
   try {
+    const formData = new FormData();
+    for (const [key, value] of Object.entries(payload)) {
+      formData.append(key, value ?? '');
+    }
+
     const response = await fetch(url, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json',
-        Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify(payload),
+      body: formData,
       signal: AbortSignal.timeout(15000),
     });
 
@@ -87,27 +98,23 @@ async function postJson(url, payload, token) {
   }
 }
 
-async function sendLeadToDrCash(payload, token) {
-  const endpoints = [DRCASH_ENDPOINT, DRCASH_FALLBACK_ENDPOINT];
-
-  for (const endpoint of endpoints) {
-    const response = await postJson(endpoint, payload, token);
-    if (response.httpCode >= 200 && response.httpCode < 300 && response.body !== '') {
-      try {
-        const decoded = JSON.parse(response.body);
-        if (decoded && !decoded.error && decoded.message !== 'error') {
-          return {
-            ok: true,
-            uuid: String(decoded.uuid || decoded.id || ''),
-          };
-        }
-      } catch {
-        // Ignora resposta JSON inválida e tenta o próximo endpoint
+async function sendLeadToEzaff(payload) {
+  const response = await postForm(EZAFF_ENDPOINT, payload);
+  if (response.httpCode >= 200 && response.httpCode < 300 && response.body !== '') {
+    try {
+      const decoded = JSON.parse(response.body);
+      if (decoded && decoded.status === 'success') {
+        return {
+          ok: true,
+          orderId: String(decoded.order_id || decoded.id || decoded.uuid || ''),
+        };
       }
+    } catch {
+      // Ignora resposta JSON inválida
     }
   }
 
-  return { ok: false, uuid: '' };
+  return { ok: false, orderId: '' };
 }
 
 function sleep(ms) {
@@ -119,10 +126,10 @@ module.exports = async function handler(req, res) {
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(
-      `<h3>Health check — dr.cash (Urovital)</h3>` +
-        `Offer ID: ${OFFER_ID || 'not-set'}<br>` +
-        `Stream code: ${STREAM_CODE || 'not-set'}<br>` +
-        `Endpoint: ${DRCASH_ENDPOINT}<br>` +
+      `<h3>Health check — EZaff (Urovital)</h3>` +
+        `Offer ID: ${OFFER_ID}<br>` +
+        `Publisher ID: ${PUBLISHER_ID}<br>` +
+        `Endpoint: ${EZAFF_ENDPOINT}<br>` +
         `Runtime: Node.js ${process.version}<br>`
     );
     return;
@@ -138,19 +145,17 @@ module.exports = async function handler(req, res) {
   const body = parseBody(req);
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const phone = typeof body.phone === 'string' ? body.phone.trim() : '';
-  const streamCode =
-    (typeof body.stream_code === 'string' ? body.stream_code.trim() : '') || STREAM_CODE;
-  const token = getToken();
+  const apiKey = getApiKey();
 
   const referer = getSafeReferer(req);
   const separator = referer.includes('?') ? '&' : '?';
 
-  if (!token) {
+  if (!apiKey) {
     redirect(res, `${referer}${separator}error=token`);
     return;
   }
 
-  if (!streamCode) {
+  if (!OFFER_ID || !PUBLISHER_ID) {
     redirect(res, `${referer}${separator}error=offer`);
     return;
   }
@@ -167,24 +172,42 @@ module.exports = async function handler(req, res) {
   }
 
   const payload = {
-    stream_code: streamCode,
-    client: {
-      phone,
-      name,
-      ip: getClientIp(req),
-    },
-    sub1: pickParam(body, 'sub1', 'utm_source'),
-    sub2: pickParam(body, 'sub2', 'utm_medium'),
-    sub3: pickParam(body, 'sub3', 'utm_campaign'),
-    sub4: pickParam(body, 'sub4', 'utm_content'),
-    sub5: pickParam(body, 'sub5', 'utm_term'),
+    offer_id: OFFER_ID,
+    publisher_id: PUBLISHER_ID,
+    api_key: apiKey,
+    name: onlyAz(name),
+    phone: onlyAz(phone),
+    email: pickParam(body, 'email'),
+    click_id: pickParam(body, 'click_id', 'sub1', 'utm_source'),
+    publisher_sub_id: pickParam(body, 'pub_sub_id', 'publisher_sub_id', 'sub2', 'utm_medium'),
+    publisher_order_id: pickParam(body, 'publisher_order_id'),
+    extra_id_1: pickParam(body, 'extra_id_1', 'sub3', 'utm_campaign'),
+    extra_id_2: pickParam(body, 'extra_id_2', 'sub4', 'utm_content'),
+    stream_id: pickParam(body, 'stream_id', 'sub5', 'utm_term'),
+    extra_note: '',
+    city: '',
+    post_code: '',
+    country: 'PL',
+    address: '',
+    state: '',
+    district: '',
+    quantity: '1',
+    price: '99',
+    price_currency: 'PLN',
+    client_ip: getClientIp(req),
+    order_note: '',
+    bundle_option: '',
+    payment_method: '',
+    browser_agent: typeof req.headers['user-agent'] === 'string' ? req.headers['user-agent'] : '',
+    ref_url: typeof req.headers.host === 'string' ? req.headers.host : '',
+    product_id: '',
   };
 
-  let orderUuid = '';
+  let orderId = '';
   for (let attempt = 0; attempt < 3; attempt++) {
-    const result = await sendLeadToDrCash(payload, token);
+    const result = await sendLeadToEzaff(payload);
     if (result.ok) {
-      orderUuid = result.uuid;
+      orderId = result.orderId;
       break;
     }
     if (attempt < 2) {
@@ -194,7 +217,7 @@ module.exports = async function handler(req, res) {
 
   const queryParams = new URLSearchParams();
   if (name) queryParams.set('name', name);
-  if (orderUuid) queryParams.set('order', orderUuid);
+  if (orderId) queryParams.set('order', orderId);
 
   const queryString = queryParams.toString();
   redirect(res, queryString ? `${SUCCESS_PAGE}?${queryString}` : SUCCESS_PAGE);
