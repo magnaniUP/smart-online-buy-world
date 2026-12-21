@@ -1,0 +1,1272 @@
+/* ==========================================================================
+   UroVital — Clean Editorial Light-Blue TSL (Notebook, Tablet & Mobile)
+   ========================================================================== */
+
+:root {
+  --uv-bg: #ffffff;
+  --uv-surface: #f8fbff;
+  --uv-surface-alt: #f0f7ff;
+  --uv-tint: #f0f9ff;
+  --uv-tint-border: #bae6fd;
+  --uv-dark: #0c2340;
+  --uv-dark-muted: #163256;
+  --uv-border: #e2e8f0;
+  --uv-border-light: #eef2f6;
+  --uv-ink: #0f172a;
+  --uv-body: #334155;
+  --uv-muted: #64748b;
+  --uv-accent: #0284c7;
+  --uv-accent-hover: #0369a1;
+  --uv-accent-light: #38bdf8;
+  --uv-accent-soft: #e0f2fe;
+  --uv-accent-ink: #075985;
+  --uv-danger: #dc2626;
+  --uv-danger-soft: #fef2f2;
+  --uv-gold: #f59e0b;
+  --uv-radius-sm: 8px;
+  --uv-radius: 12px;
+  --uv-radius-lg: 16px;
+  --uv-max: 1120px;
+  --uv-shadow-sm: 0 2px 8px rgba(12, 35, 64, 0.05);
+  --uv-shadow-md: 0 10px 28px -10px rgba(12, 35, 64, 0.09);
+  --uv-shadow-lg: 0 20px 44px -14px rgba(12, 35, 64, 0.13);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.urovital-minimal {
+  margin: 0;
+  background-color: var(--uv-bg);
+  color: var(--uv-ink);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id],
+aside[id] {
+  scroll-margin-top: 84px;
+}
+
+.uv-container {
+  max-width: var(--uv-max);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.uv-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--uv-accent);
+  margin: 0 0 8px;
+}
+
+.uv-section-title {
+  margin: 0 0 14px;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--uv-dark);
+}
+
+.uv-section-lead {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--uv-body);
+  max-width: 660px;
+}
+
+.uv-section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+
+.uv-section-head .uv-section-lead {
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. Sticky Light-Blue Header (Notebook, Tablet & Mobile Hamburger)
+   ========================================================================== */
+body.urovital-minimal .site-header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--uv-border-light);
+  z-index: 200;
+}
+
+body.urovital-minimal .header-container {
+  max-width: var(--uv-max);
+  min-height: 68px;
+  padding: 10px 28px;
+}
+
+body.urovital-minimal .brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--uv-dark);
+}
+
+.brand-logo__text {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--uv-dark);
+}
+
+.brand-logo__text span {
+  color: var(--uv-accent);
+}
+
+body.urovital-minimal .site-nav {
+  gap: 22px;
+}
+
+body.urovital-minimal .nav-list {
+  gap: 20px;
+}
+
+body.urovital-minimal .nav-link {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--uv-body);
+  transition: color 0.16s ease;
+}
+
+body.urovital-minimal .nav-link:hover {
+  color: var(--uv-accent);
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: 8px;
+  background-color: var(--uv-accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease;
+}
+
+.header-cta:hover {
+  background-color: var(--uv-accent-hover);
+}
+
+/* ==========================================================================
+   2. Hero TSL + Product Showcase + Form 1
+   ========================================================================== */
+.uv-hero {
+  padding: 44px 0 68px;
+  background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--uv-border-light);
+}
+
+.uv-hero__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.uv-hero__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uv-accent-ink);
+}
+
+.uv-stars {
+  color: var(--uv-gold);
+  letter-spacing: 1px;
+}
+
+.uv-hero__title {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.5vw, 42px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--uv-dark);
+}
+
+.uv-hero__lead {
+  margin: 0 0 22px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--uv-body);
+}
+
+.uv-hero__product-panel {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 22px;
+  background-color: #ffffff;
+  border: 1px solid var(--uv-tint-border);
+  border-radius: var(--uv-radius-lg);
+  box-shadow: var(--uv-shadow-sm);
+}
+
+.uv-hero__product-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: var(--uv-radius);
+  background: radial-gradient(circle, #e0f2fe 0%, #f0f9ff 72%);
+}
+
+.uv-hero__product-img {
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+  display: block;
+}
+
+.uv-hero__benefits {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.uv-hero__benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--uv-ink);
+}
+
+.uv-hero__benefits svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--uv-accent);
+}
+
+.uv-hero__meta-line {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uv-muted);
+}
+
+/* ==========================================================================
+   Order Form Card (Form 1 & Form 2)
+   ========================================================================== */
+.order-form-card {
+  background-color: #ffffff;
+  border: 1px solid var(--uv-tint-border);
+  border-radius: var(--uv-radius-lg);
+  padding: 28px 26px;
+  box-shadow: var(--uv-shadow-lg);
+}
+
+.order-form__header {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--uv-border-light);
+}
+
+.order-form__badge {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  background-color: var(--uv-accent-soft);
+  color: var(--uv-accent-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.order-form__title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--uv-dark);
+}
+
+.order-form__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.order-form__price-old {
+  font-size: 15px;
+  color: var(--uv-muted);
+  text-decoration: line-through;
+}
+
+.order-form__price-new {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--uv-accent);
+  letter-spacing: -0.02em;
+}
+
+.order-form__discount {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: var(--uv-danger-soft);
+  color: var(--uv-danger);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.order-form__limit {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+  color: var(--uv-muted);
+}
+
+.order-form__field {
+  margin-bottom: 14px;
+}
+
+.order-form__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uv-dark);
+}
+
+.order-form__input {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--uv-radius-sm);
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--uv-ink);
+  background-color: #ffffff;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.order-form__input:focus {
+  outline: none;
+  border-color: var(--uv-accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+.order-form__error {
+  min-height: 18px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uv-danger);
+}
+
+.order-form__submit {
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: var(--uv-radius-sm);
+  background-color: var(--uv-accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+  box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.45);
+}
+
+.order-form__submit:hover {
+  background-color: var(--uv-accent-hover);
+  transform: translateY(-1px);
+}
+
+.order-form__submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.order-form__consent {
+  margin: 12px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--uv-muted);
+}
+
+.order-form__security {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--uv-border-light);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--uv-body);
+}
+
+.order-form__security span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.order-form__security svg {
+  color: var(--uv-accent);
+}
+
+/* ==========================================================================
+   3. Storyboard: Pain vs Solution (Editorial Photo Blocks)
+   ========================================================================== */
+.uv-story {
+  padding: 72px 0;
+  background-color: var(--uv-bg);
+}
+
+.uv-story__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.uv-story-card {
+  border-radius: var(--uv-radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--uv-border);
+  background-color: #ffffff;
+  box-shadow: var(--uv-shadow-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.uv-story-card--solution {
+  border-color: var(--uv-tint-border);
+}
+
+.uv-story-card__media {
+  position: relative;
+  height: 270px;
+  overflow: hidden;
+}
+
+.uv-story-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.uv-story-card__tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.uv-story-card--pain .uv-story-card__tag {
+  background-color: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+}
+
+.uv-story-card--solution .uv-story-card__tag {
+  background-color: var(--uv-accent);
+  color: #ffffff;
+}
+
+.uv-story-card__body {
+  padding: 26px 24px;
+  flex: 1;
+}
+
+.uv-story-card__title {
+  margin: 0 0 14px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--uv-dark);
+  line-height: 1.3;
+}
+
+.uv-story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.uv-story-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  color: var(--uv-body);
+  line-height: 1.55;
+}
+
+.uv-story-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.uv-story-card--pain .uv-story-num {
+  background-color: var(--uv-danger-soft);
+  color: var(--uv-danger);
+}
+
+.uv-story-card--solution .uv-story-num {
+  background-color: var(--uv-accent-soft);
+  color: var(--uv-accent-ink);
+}
+
+.uv-storyboard-cta {
+  margin-top: 32px;
+  padding: 22px 28px;
+  border-radius: var(--uv-radius);
+  background-color: var(--uv-tint);
+  border: 1px solid var(--uv-tint-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.uv-storyboard-cta p {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--uv-dark);
+}
+
+.uv-storyboard-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background-color: var(--uv-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease;
+}
+
+.uv-storyboard-cta__btn:hover {
+  background-color: var(--uv-accent-hover);
+}
+
+/* ==========================================================================
+   4. Certificate of Originality
+   ========================================================================== */
+.uv-certificate {
+  padding: 52px 0;
+  background-color: var(--uv-surface);
+  border-top: 1px solid var(--uv-border-light);
+  border-bottom: 1px solid var(--uv-border-light);
+}
+
+.uv-cert-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 28px;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid var(--uv-tint-border);
+  border-radius: var(--uv-radius-lg);
+  padding: 28px 32px;
+  box-shadow: var(--uv-shadow-sm);
+}
+
+.uv-cert-seal-img {
+  width: 150px;
+  height: auto;
+  display: block;
+}
+
+.uv-cert-content h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--uv-dark);
+}
+
+.uv-cert-content p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--uv-body);
+  line-height: 1.6;
+}
+
+.uv-cert-badges {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.uv-cert-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--uv-radius-sm);
+  background-color: var(--uv-surface);
+  border: 1px solid var(--uv-border-light);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--uv-dark);
+}
+
+.uv-cert-badge svg {
+  color: var(--uv-accent);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   5. How It Works in the Body (3 Visual Photographic Stages)
+   ========================================================================== */
+.uv-action {
+  padding: 72px 0;
+  background-color: var(--uv-bg);
+}
+
+.uv-stages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.uv-stage-card {
+  border-radius: var(--uv-radius);
+  background-color: #ffffff;
+  border: 1px solid var(--uv-border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--uv-shadow-sm);
+}
+
+.uv-stage-card__img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.uv-stage-card__body {
+  padding: 22px 20px 24px;
+  flex: 1;
+}
+
+.uv-stage-step {
+  display: inline-block;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  background-color: var(--uv-accent-soft);
+  color: var(--uv-accent-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.uv-stage-card h3 {
+  margin: 0 0 8px;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--uv-dark);
+  line-height: 1.3;
+}
+
+.uv-stage-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--uv-body);
+  line-height: 1.6;
+}
+
+.uv-usage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 28px;
+  border-radius: var(--uv-radius);
+  background-color: var(--uv-tint);
+  border: 1px solid var(--uv-tint-border);
+}
+
+.uv-usage-bar h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--uv-dark);
+}
+
+.uv-usage-bar p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--uv-body);
+}
+
+.uv-usage-bar__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
+  border-radius: 8px;
+  background-color: var(--uv-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.16s ease;
+}
+
+.uv-usage-bar__cta:hover {
+  background-color: var(--uv-accent-hover);
+}
+
+/* ==========================================================================
+   6. Ingredients (4 Botanical Extracts)
+   ========================================================================== */
+.uv-ingredients {
+  padding: 72px 0;
+  background-color: var(--uv-surface);
+  border-top: 1px solid var(--uv-border-light);
+  border-bottom: 1px solid var(--uv-border-light);
+}
+
+.uv-ing-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.uv-ing-card {
+  background-color: #ffffff;
+  border: 1px solid var(--uv-border);
+  border-radius: var(--uv-radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--uv-shadow-sm);
+}
+
+.uv-ing-card__img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--uv-border-light);
+}
+
+.uv-ing-card__body {
+  padding: 18px 18px 20px;
+  flex: 1;
+}
+
+.uv-ing-card__title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--uv-dark);
+  line-height: 1.3;
+}
+
+.uv-ing-card__desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--uv-body);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   7. Specialist (With Realistic Photo) & Social Proof (With Real Avatars)
+   ========================================================================== */
+.uv-proof {
+  padding: 72px 0;
+  background-color: var(--uv-bg);
+}
+
+.uv-specialist-box {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 28px;
+  border-radius: var(--uv-radius-lg);
+  background-color: var(--uv-surface);
+  border: 1px solid var(--uv-tint-border);
+  margin: 0 0 36px;
+}
+
+.uv-specialist-box__img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: var(--uv-radius);
+  display: block;
+}
+
+.uv-specialist-box__quote {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--uv-ink);
+  font-style: italic;
+}
+
+.uv-specialist-box__author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--uv-border);
+}
+
+.uv-specialist-box__name {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--uv-dark);
+}
+
+.uv-specialist-box__role {
+  font-size: 13px;
+  color: var(--uv-muted);
+}
+
+.uv-stat-pill {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: var(--uv-accent-soft);
+  color: var(--uv-accent-ink);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.uv-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.uv-review-card {
+  padding: 24px;
+  border-radius: var(--uv-radius);
+  background-color: #ffffff;
+  border: 1px solid var(--uv-border);
+  box-shadow: var(--uv-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.uv-review-card__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.uv-review-card__avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid var(--uv-accent-soft);
+}
+
+.uv-review-card__name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--uv-dark);
+}
+
+.uv-review-card__city {
+  font-size: 12.5px;
+  color: var(--uv-muted);
+}
+
+.uv-review-card__text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--uv-body);
+}
+
+/* ==========================================================================
+   8. FAQ Accordion
+   ========================================================================== */
+.uv-faq {
+  padding: 72px 0;
+  background-color: var(--uv-surface);
+  border-top: 1px solid var(--uv-border-light);
+}
+
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+.faq-item {
+  background-color: #ffffff;
+  border: 1px solid var(--uv-border);
+  border-radius: var(--uv-radius);
+  overflow: hidden;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--uv-dark);
+  text-align: left;
+  cursor: pointer;
+}
+
+.faq-icon {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--uv-accent);
+  flex-shrink: 0;
+}
+
+.faq-panel {
+  display: none;
+  padding: 0 22px 18px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--uv-body);
+}
+
+.faq-panel.is-open {
+  display: block;
+}
+
+/* ==========================================================================
+   9. Final CTA & Form 2
+   ========================================================================== */
+.uv-final-order {
+  padding: 72px 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+  border-top: 1px solid var(--uv-border-light);
+}
+
+.uv-final-order__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.uv-order-steps {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.uv-order-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--uv-body);
+}
+
+.uv-order-steps strong {
+  color: var(--uv-dark);
+}
+
+.uv-step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--uv-accent);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   10. Footer
+   ========================================================================== */
+.uv-footer {
+  padding: 40px 0;
+  background-color: var(--uv-dark);
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.uv-footer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.uv-footer__brand {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.uv-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.uv-footer__links a {
+  color: #bae6fd;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.uv-footer__links a:hover {
+  color: #ffffff;
+}
+
+.uv-footer__disclaimer {
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.uv-footer__copy {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints: Notebook -> Tablet -> Mobile
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .uv-container,
+  body.urovital-minimal .header-container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .uv-hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+  }
+
+  .uv-hero__product-panel {
+    grid-template-columns: 150px 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .uv-hero__product-img {
+    width: 130px;
+    height: 130px;
+  }
+
+  .uv-ing-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .uv-reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  body.urovital-minimal .site-nav {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--uv-border);
+    box-shadow: var(--uv-shadow-lg);
+    padding: 16px 24px 24px;
+  }
+
+  body.urovital-minimal .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  body.urovital-minimal .nav-link {
+    display: block;
+    padding: 12px 0;
+    font-size: 15px;
+    color: var(--uv-dark);
+    border-bottom: 1px solid var(--uv-border-light);
+  }
+
+  body.urovital-minimal .header-cta {
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px 18px;
+    font-size: 14px;
+  }
+
+  .uv-hero__grid,
+  .uv-story__grid,
+  .uv-stages,
+  .uv-final-order__grid,
+  .uv-specialist-box {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .uv-specialist-box__img {
+    max-width: 280px;
+    height: 260px;
+    margin: 0 auto;
+  }
+
+  .uv-cert-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .uv-cert-badges {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .uv-storyboard-cta,
+  .uv-usage-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  section[id],
+  aside[id] {
+    scroll-margin-top: 72px;
+  }
+
+  body.urovital-minimal .header-container {
+    min-height: 62px;
+    padding: 8px 16px;
+  }
+
+  .uv-container {
+    padding: 0 16px;
+  }
+
+  .uv-hero {
+    padding: 24px 0 48px;
+  }
+
+  .uv-story,
+  .uv-action,
+  .uv-ingredients,
+  .uv-proof,
+  .uv-faq,
+  .uv-final-order {
+    padding: 48px 0;
+  }
+
+  .uv-section-head {
+    margin-bottom: 28px;
+  }
+
+  .uv-hero__product-panel {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .uv-hero__product-visual {
+    padding: 12px;
+  }
+
+  .order-form-card {
+    padding: 22px 18px;
+  }
+
+  .uv-story-card__media {
+    height: 210px;
+  }
+
+  .uv-ing-grid,
+  .uv-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uv-specialist-box {
+    padding: 22px 18px;
+  }
+
+  .order-form__security {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
