@@ -3,11 +3,11 @@
 /**
  * Vercel Serverless Function: envia leads para a plataforma dr.cash (API v1/order)
  * e redireciona para a página de obrigado.
- * Oferta: 29691 | Stream code: xprns
+ * Oferta: 29692 | Stream code: ul4wn
  */
 
-const STREAM_CODE = 'xprns';
-const OFFER_ID = '29691';
+const STREAM_CODE = 'ul4wn';
+const OFFER_ID = '29692';
 const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
 const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
 const SUCCESS_PAGE = '/relieflex/successrelieflex.html';
