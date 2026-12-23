@@ -213,6 +213,94 @@
   <link rel="stylesheet" href="css/cta-final.css">
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/order-form.css">
+  <style>
+    .hero-top-headline {
+      max-width: var(--os-container-max, 1140px);
+      margin: 0 auto 30px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .hero-top-headline__title {
+      margin: 0;
+      font-size: clamp(22px, 2.7vw, 34px);
+      line-height: 1.22;
+      font-weight: 700;
+      color: var(--os-navy, #0b233f);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-top-headline__title span {
+      color: var(--os-brand, #0499ed);
+    }
+
+    @media (max-width: 600px) {
+      .hero-top-headline {
+        margin-bottom: 22px;
+        padding: 0 16px;
+      }
+    }
+
+    .hero-stock-badge {
+      position: absolute;
+      top: 14px;
+      left: 0;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: #e6f7ee;
+      border: 1px solid #bfead3;
+      color: #138a4b;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      box-shadow: 0 4px 12px rgba(19, 138, 75, 0.1);
+    }
+
+    .hero-stock-badge__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #16a34a;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 860px) {
+      .hero-stock-badge {
+        top: 6px;
+        left: 8px;
+      }
+    }
+
+    .review-photo {
+      margin: 12px 0 0 26px;
+    }
+
+    .review-photo__img {
+      display: block;
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #d2e4f8;
+      box-shadow: 0 4px 12px rgba(11, 35, 63, 0.08);
+    }
+
+    @media (max-width: 480px) {
+      .review-photo {
+        margin: 12px auto 0;
+      }
+
+      .review-photo__img {
+        margin: 0 auto;
+        width: 160px;
+        height: 160px;
+      }
+    }
+  </style>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -280,30 +368,19 @@
       itemscope
       itemtype="https://schema.org/Product"
     >
-      <div class="promo-ticket-container promo-ticket-container--hero" aria-label="Oferta specjalna -50% — promocja">
-        <div class="promo-ticket promo-ticket--hero">
-          <div class="promo-ticket__left">
-            <div class="promo-ticket__icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20.59 13.41L13.42 20.58C13.05 20.95 12.6 21.16 12.12 21.16C11.64 21.16 11.19 20.95 10.82 20.58L2 11.76V2H11.76L20.59 10.83C21.37 11.61 21.37 12.63 20.59 13.41Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="7.5" cy="7.5" r="1.5" fill="currentColor"/>
-              </svg>
-            </div>
-            <div class="promo-ticket__content">
-              <p class="promo-ticket__title">
-                Ból pleców, sztywność kolan lub napięte mięśnie? Odzyskaj lekkość ruchu z RelieFlex (-50%)!
-              </p>
-              <p class="promo-ticket__text">
-                Skorzystaj z limitowanej partii w Polsce — tylko 97 zł (zamiast 194 zł), płatność dopiero przy odbiorze.
-              </p>
-            </div>
-          </div>
-          <span class="promo-ticket__badge">RABAT -50%</span>
-        </div>
+      <div class="hero-top-headline">
+        <h2 class="hero-top-headline__title">
+          Ból pleców, sztywność kolan lub napięte mięśnie?
+          <span>Odzyskaj lekkość ruchu z RelieFlex (-50%)!</span>
+        </h2>
       </div>
 
       <div class="hero-container">
         <div class="hero-media">
+          <span class="hero-stock-badge" aria-label="Produkt dostępny w magazynie">
+            <span class="hero-stock-badge__dot" aria-hidden="true"></span>
+            W magazynie
+          </span>
           <div class="hero-media__circle" aria-hidden="true"></div>
           <img
             src="assets/images/relieflex-ointment.png"
@@ -874,7 +951,17 @@
                     &ldquo;Szybko się wchłania, nie klei się i przynosi wyraźną ulgę po całym dniu pracy.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Anna W. — Wrocław</p>
+                <p class="review-author">Andrzej W. — Wrocław</p>
+                <div class="review-photo">
+                  <img
+                    src="assets/images/opinia-relieflex-1.jpg"
+                    alt="Opakowanie RelieFlex 37,5 ml otrzymane przez klienta"
+                    class="review-photo__img"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                  >
+                </div>
               </div>
             </div>
 
@@ -916,6 +1003,16 @@
                   </blockquote>
                 </div>
                 <p class="review-author">Piotr S. — Gdańsk</p>
+                <div class="review-photo">
+                  <img
+                    src="assets/images/opinia-relieflex-3.jpg"
+                    alt="Słoiczek maści RelieFlex w domu klienta"
+                    class="review-photo__img"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                  >
+                </div>
               </div>
             </div>
 
@@ -956,7 +1053,7 @@
                     &ldquo;Delikatny zapach i szybkie działanie. W końcu mogę swobodnie chodzić po schodach.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Krystyna N. — Poznań</p>
+                <p class="review-author">Krzysztof N. — Poznań</p>
               </div>
             </div>
 
@@ -998,6 +1095,16 @@
                   </blockquote>
                 </div>
                 <p class="review-author">Ewa M. — Łódź</p>
+                <div class="review-photo">
+                  <img
+                    src="assets/images/opinia-relieflex-2.jpg"
+                    alt="Maść RelieFlex na toaletce klientki"
+                    class="review-photo__img"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                  >
+                </div>
               </div>
             </div>
 
@@ -1121,6 +1228,16 @@
                   </blockquote>
                 </div>
                 <p class="review-author">Karolina D. — Katowice</p>
+                <div class="review-photo">
+                  <img
+                    src="assets/images/opinia-relieflex-4.jpg"
+                    alt="Produkt RelieFlex 37,5 ml przy oknie"
+                    class="review-photo__img"
+                    width="140"
+                    height="140"
+                    loading="lazy"
+                  >
+                </div>
               </div>
             </div>
 
