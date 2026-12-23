@@ -2,8 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /hondrovix/Hondrovix.php
 Disallow: /hondrovix/successhondrovix.html
+Disallow: /artroflex-active/successartroflex-active.html
 Disallow: /mellowzen/successmellowzen.html
-Disallow: /prostamen/successprostamen.html
 Disallow: /relieflex/successrelieflex.html
 
 # Block AI & scraping bots

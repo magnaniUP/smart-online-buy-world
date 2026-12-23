@@ -1,16 +1,16 @@
 'use strict';
 
 /**
- * Vercel Serverless Function: envia leads para a plataforma dr.cash (API v1/order)
+ * Vercel Serverless Function: envia leads Artroflex Active para a plataforma dr.cash (API v1/order)
  * e redireciona para a página de obrigado.
- * Oferta: 30605 | Stream code: btsql
+ * Oferta: 33257 | Stream code: 9zf0k
  */
 
-const STREAM_CODE = 'btsql';
-const OFFER_ID = '30605';
+const STREAM_CODE = (process.env.ARTROFLEX_ACTIVE_STREAM_CODE || '9zf0k').trim();
+const OFFER_ID = (process.env.ARTROFLEX_ACTIVE_OFFER_ID || '33257').trim();
 const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
 const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
-const SUCCESS_PAGE = '/prostamen/successprostamen.html';
+const SUCCESS_PAGE = '/artroflex-active/successartroflex-active.html';
 const FALLBACK_TOKEN = 'MMQWNGFJYTCTZWU1MC00MDZMLTKZZDKTODY4ZGEWNGM3NGNM';
 
 function getToken() {
@@ -18,6 +18,10 @@ function getToken() {
 }
 
 function getClientIp(req) {
+  const cfIp = req.headers['cf-connecting-ip'];
+  if (typeof cfIp === 'string' && cfIp.trim() !== '') {
+    return cfIp.trim();
+  }
   const forwarded = req.headers['x-forwarded-for'];
   if (typeof forwarded === 'string' && forwarded.trim() !== '') {
     return forwarded.split(',')[0].trim();
@@ -31,8 +35,8 @@ function getClientIp(req) {
 
 function getSafeReferer(req) {
   const referer = req.headers.referer || '';
-  if (!referer || referer.includes('/api/prostamen')) {
-    return '/prostamen';
+  if (!referer || referer.includes('/api/artroflex-active')) {
+    return '/artroflex-active';
   }
   return referer;
 }
@@ -120,7 +124,7 @@ module.exports = async function handler(req, res) {
     res.statusCode = 200;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(
-      `<h3>Health check — dr.cash</h3>` +
+      `<h3>Health check — dr.cash (Artroflex Active)</h3>` +
         `Offer ID: ${OFFER_ID}<br>` +
         `Stream code: ${STREAM_CODE}<br>` +
         `Endpoint: ${DRCASH_ENDPOINT}<br>` +
@@ -151,7 +155,7 @@ module.exports = async function handler(req, res) {
     return;
   }
 
-  if (!streamCode) {
+  if (!streamCode || streamCode === 'TODO_STREAM_CODE') {
     redirect(res, `${referer}${separator}error=offer`);
     return;
   }
