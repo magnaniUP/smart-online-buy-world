@@ -108,6 +108,92 @@
   text-align: center;
 }
 
+.order-form__payments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid #e6eff8;
+}
+
+.order-form__payment-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-width: 46px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid #dce7f3;
+  background-color: #f8fbff;
+  box-shadow: 0 1px 2px rgba(11, 35, 63, 0.04);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.order-form__payment-badge:hover {
+  transform: translateY(-1px);
+  border-color: #b8d3ee;
+  box-shadow: 0 3px 8px rgba(11, 35, 63, 0.08);
+}
+
+.order-form__payment-badge svg {
+  display: block;
+  height: 16px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+.order-form__payment-badge--cash {
+  gap: 5px;
+  padding: 0 11px;
+  background-color: #ecfdf3;
+  border-color: #a7f3d0;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.order-form__payment-badge--cash:hover {
+  border-color: #6ee7b7;
+}
+
+.order-form__payment-badge--cash svg {
+  height: 14px;
+}
+
+@media (max-width: 480px) {
+  .order-form__payments {
+    gap: 6px;
+  }
+
+  .order-form__payment-badge {
+    height: 28px;
+    min-width: 40px;
+    padding: 0 8px;
+    border-radius: 6px;
+  }
+
+  .order-form__payment-badge svg {
+    height: 14px;
+  }
+
+  .order-form__payment-badge--cash {
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .order-form__payment-badge--cash svg {
+    height: 13px;
+  }
+}
+
 .order-form-error {
   display: none;
   margin-bottom: 10px;

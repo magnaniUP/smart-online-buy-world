@@ -212,7 +212,7 @@
   <link rel="stylesheet" href="css/faq.css">
   <link rel="stylesheet" href="css/cta-final.css">
   <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/order-form.css">
+  <link rel="stylesheet" href="css/order-form.css?v=2">
   <style>
     .hero-top-headline {
       max-width: var(--os-container-max, 1140px);
@@ -480,6 +480,44 @@
                 <span>Zamów Teraz za 97 zł</span>
               </button>
             </form>
+            <ul class="order-form__payments" aria-label="Akceptowane metody płatności">
+              <li class="order-form__payment-badge" title="Visa" aria-label="Visa">
+                <svg viewBox="0 0 54 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M21.8 14.6H18.8L20.7 3.4H23.7L21.8 14.6ZM16.3 3.4L13.4 11.1L13.1 9.5L12.1 4.4C11.9 3.7 11.4 3.4 10.7 3.4H6L5.9 3.7C7 4 8.1 4.4 9 5L11.6 14.6H14.7L19.5 3.4H16.3ZM40.2 14.6H43L40.6 3.4H38.1C37.5 3.4 37 3.7 36.7 4.3L32.3 14.6H35.4L36 12.9H39.8L40.2 14.6ZM36.9 10.5L38.5 6.3L39.4 10.5H36.9ZM32.3 6.1L32.7 3.7C31.8 3.4 30.8 3.2 29.7 3.2C26.7 3.2 24.6 4.7 24.6 6.9C24.6 8.5 26.1 9.4 27.2 9.9C28.4 10.5 28.8 10.8 28.8 11.3C28.8 12.1 27.8 12.4 26.9 12.4C25.6 12.4 24.9 12.2 23.9 11.8L23.5 11.6L23 14.2C23.8 14.6 25.2 14.9 26.6 14.9C29.8 14.9 31.9 13.4 31.9 11C31.9 9.7 31.1 8.7 29.3 7.9C28.3 7.4 27.6 7 27.6 6.5C27.6 6 28.2 5.5 29.5 5.5C30.5 5.5 31.3 5.7 32.3 6.1Z" fill="#1A1F71"/>
+                  <path d="M12.1 4.4C11.9 3.7 11.4 3.4 10.7 3.4H6L5.9 3.7C8 4.2 9.8 5.5 10.6 7.1L12.1 4.4Z" fill="#F9A51A"/>
+                </svg>
+              </li>
+              <li class="order-form__payment-badge" title="Mastercard" aria-label="Mastercard">
+                <svg viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <circle cx="11.5" cy="10" r="7.5" fill="#EB001B"/>
+                  <circle cx="20.5" cy="10" r="7.5" fill="#F79E1B"/>
+                  <path d="M16 4.1C17.8 5.5 19 7.6 19 10C19 12.4 17.8 14.5 16 15.9C14.2 14.5 13 12.4 13 10C13 7.6 14.2 5.5 16 4.1Z" fill="#FF5F00"/>
+                </svg>
+              </li>
+              <li class="order-form__payment-badge" title="PayPal" aria-label="PayPal">
+                <svg viewBox="0 0 74 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M7.2 16.5H4.4C4 16.5 3.7 16.2 3.8 15.8L5.5 4.9C5.6 4.5 5.9 4.2 6.3 4.2H10.6C12.7 4.2 14.1 5.3 13.7 7.5C13.3 9.9 11.5 11.1 9.2 11.1H7.7L6.9 15.9C6.9 16.3 7.2 16.5 7.2 16.5Z" fill="#003087"/>
+                  <path d="M14.2 7.2C13.8 9.6 12 10.9 9.6 10.9H8.1L7.2 16.5H9.6C10 16.5 10.3 16.2 10.4 15.8L10.9 12.8H12.3C14.5 12.8 16.1 11.6 16.5 9.4C16.8 8 15.9 7.1 14.2 7.2Z" fill="#0079C1"/>
+                  <text x="20" y="14.2" fill="#003087" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" font-style="italic">Pay</text>
+                  <text x="41.5" y="14.2" fill="#0079C1" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" font-style="italic">Pal</text>
+                </svg>
+              </li>
+              <li class="order-form__payment-badge" title="Przelew bankowy" aria-label="Przelew bankowy">
+                <svg viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M11 2L2 6.5V8H20V6.5L11 2Z" fill="#15803D"/>
+                  <path d="M4.5 9.5V15H6.8V9.5H4.5ZM9.85 9.5V15H12.15V9.5H9.85ZM15.2 9.5V15H17.5V9.5H15.2Z" fill="#15803D"/>
+                  <path d="M2 16.2H20V18H2V16.2Z" fill="#15803D"/>
+                </svg>
+              </li>
+              <li class="order-form__payment-badge order-form__payment-badge--cash" title="Płatność gotówką przy odbiorze">
+                <svg viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <rect x="1" y="1.5" width="20" height="13" rx="2.5" stroke="#166534" stroke-width="1.6" fill="#DCFCE7"/>
+                  <circle cx="11" cy="8" r="2.7" stroke="#166534" stroke-width="1.5"/>
+                  <path d="M4 5.5V5.51M18 10.5V10.51" stroke="#166534" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Gotówka</span>
+              </li>
+            </ul>
             <p class="order-form__note">Zero ryzyka i bez przedpłaty — płacisz dopiero przy odbiorze. Konsultant oddzwoni, aby potwierdzić wysyłkę w Polsce.</p>
           </div>
 
@@ -1711,6 +1749,44 @@
                   <span>Zamów Teraz za 97 zł</span>
                 </button>
               </form>
+              <ul class="order-form__payments" aria-label="Akceptowane metody płatności">
+                <li class="order-form__payment-badge" title="Visa" aria-label="Visa">
+                  <svg viewBox="0 0 54 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M21.8 14.6H18.8L20.7 3.4H23.7L21.8 14.6ZM16.3 3.4L13.4 11.1L13.1 9.5L12.1 4.4C11.9 3.7 11.4 3.4 10.7 3.4H6L5.9 3.7C7 4 8.1 4.4 9 5L11.6 14.6H14.7L19.5 3.4H16.3ZM40.2 14.6H43L40.6 3.4H38.1C37.5 3.4 37 3.7 36.7 4.3L32.3 14.6H35.4L36 12.9H39.8L40.2 14.6ZM36.9 10.5L38.5 6.3L39.4 10.5H36.9ZM32.3 6.1L32.7 3.7C31.8 3.4 30.8 3.2 29.7 3.2C26.7 3.2 24.6 4.7 24.6 6.9C24.6 8.5 26.1 9.4 27.2 9.9C28.4 10.5 28.8 10.8 28.8 11.3C28.8 12.1 27.8 12.4 26.9 12.4C25.6 12.4 24.9 12.2 23.9 11.8L23.5 11.6L23 14.2C23.8 14.6 25.2 14.9 26.6 14.9C29.8 14.9 31.9 13.4 31.9 11C31.9 9.7 31.1 8.7 29.3 7.9C28.3 7.4 27.6 7 27.6 6.5C27.6 6 28.2 5.5 29.5 5.5C30.5 5.5 31.3 5.7 32.3 6.1Z" fill="#1A1F71"/>
+                    <path d="M12.1 4.4C11.9 3.7 11.4 3.4 10.7 3.4H6L5.9 3.7C8 4.2 9.8 5.5 10.6 7.1L12.1 4.4Z" fill="#F9A51A"/>
+                  </svg>
+                </li>
+                <li class="order-form__payment-badge" title="Mastercard" aria-label="Mastercard">
+                  <svg viewBox="0 0 32 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="11.5" cy="10" r="7.5" fill="#EB001B"/>
+                    <circle cx="20.5" cy="10" r="7.5" fill="#F79E1B"/>
+                    <path d="M16 4.1C17.8 5.5 19 7.6 19 10C19 12.4 17.8 14.5 16 15.9C14.2 14.5 13 12.4 13 10C13 7.6 14.2 5.5 16 4.1Z" fill="#FF5F00"/>
+                  </svg>
+                </li>
+                <li class="order-form__payment-badge" title="PayPal" aria-label="PayPal">
+                  <svg viewBox="0 0 74 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M7.2 16.5H4.4C4 16.5 3.7 16.2 3.8 15.8L5.5 4.9C5.6 4.5 5.9 4.2 6.3 4.2H10.6C12.7 4.2 14.1 5.3 13.7 7.5C13.3 9.9 11.5 11.1 9.2 11.1H7.7L6.9 15.9C6.9 16.3 7.2 16.5 7.2 16.5Z" fill="#003087"/>
+                    <path d="M14.2 7.2C13.8 9.6 12 10.9 9.6 10.9H8.1L7.2 16.5H9.6C10 16.5 10.3 16.2 10.4 15.8L10.9 12.8H12.3C14.5 12.8 16.1 11.6 16.5 9.4C16.8 8 15.9 7.1 14.2 7.2Z" fill="#0079C1"/>
+                    <text x="20" y="14.2" fill="#003087" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" font-style="italic">Pay</text>
+                    <text x="41.5" y="14.2" fill="#0079C1" font-family="Arial, sans-serif" font-size="11.5" font-weight="700" font-style="italic">Pal</text>
+                  </svg>
+                </li>
+                <li class="order-form__payment-badge" title="Przelew bankowy" aria-label="Przelew bankowy">
+                  <svg viewBox="0 0 22 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M11 2L2 6.5V8H20V6.5L11 2Z" fill="#15803D"/>
+                    <path d="M4.5 9.5V15H6.8V9.5H4.5ZM9.85 9.5V15H12.15V9.5H9.85ZM15.2 9.5V15H17.5V9.5H15.2Z" fill="#15803D"/>
+                    <path d="M2 16.2H20V18H2V16.2Z" fill="#15803D"/>
+                  </svg>
+                </li>
+                <li class="order-form__payment-badge order-form__payment-badge--cash" title="Płatność gotówką przy odbiorze">
+                  <svg viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="1" y="1.5" width="20" height="13" rx="2.5" stroke="#166534" stroke-width="1.6" fill="#DCFCE7"/>
+                    <circle cx="11" cy="8" r="2.7" stroke="#166534" stroke-width="1.5"/>
+                    <path d="M4 5.5V5.51M18 10.5V10.51" stroke="#166534" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span>Gotówka</span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
