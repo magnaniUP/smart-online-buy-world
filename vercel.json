@@ -23,6 +23,8 @@
       "destination": "/api/block"
     },
     { "source": "/artroflex-active/", "destination": "/artroflex-active.html" },
+    { "source": "/mellow-zen", "destination": "/mellowzen.html" },
+    { "source": "/mellow-zen/", "destination": "/mellowzen.html" },
     { "source": "/mellowzen/", "destination": "/mellowzen.html" },
     { "source": "/relieflex/", "destination": "/relieflex.html" },
     { "source": "/urovital/", "destination": "/urovital.html" }
