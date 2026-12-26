@@ -10,7 +10,7 @@ const STREAM_CODE = 'mijyh';
 const OFFER_ID = '34054';
 const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
 const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
-const SUCCESS_PAGE = '/hondrovix/successhondrovix.html';
+const SUCCESS_PAGE = '/mellowzen/successmellowzen.html';
 const FALLBACK_TOKEN = 'MMQWNGFJYTCTZWU1MC00MDZMLTKZZDKTODY4ZGEWNGM3NGNM';
 
 function getToken() {
