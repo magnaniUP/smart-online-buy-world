@@ -3,11 +3,11 @@
 /**
  * Vercel Serverless Function: envia leads para a plataforma dr.cash (API v1/order)
  * e redireciona para a página de obrigado.
- * Oferta: 34045 | Stream code: kxgy1
+ * Oferta: 34054 | Stream code: mijyh
  */
 
-const STREAM_CODE = 'kxgy1';
-const OFFER_ID = '34045';
+const STREAM_CODE = 'mijyh';
+const OFFER_ID = '34054';
 const DRCASH_ENDPOINT = 'https://order.drcash.sh/v1/order';
 const DRCASH_FALLBACK_ENDPOINT = 'https://affiliate-api.drcash.pro/v1/order';
 const SUCCESS_PAGE = '/hondrovix/successhondrovix.html';

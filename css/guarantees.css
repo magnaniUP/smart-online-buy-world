@@ -62,3 +62,100 @@
     gap: 16px;
   }
 }
+
+/* ==========================================================================
+   Certificates Section (Certyfikaty jakości)
+   ========================================================================== */
+
+.certificates-section {
+  width: 100%;
+  background-color: var(--os-bg, #ffffff);
+  padding: 12px 0 48px;
+}
+
+.certificates-container {
+  max-width: var(--os-container-max, 1140px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.certificates-title {
+  margin: 0 0 10px;
+  font-size: clamp(22px, 2.3vw, 27px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--os-navy, #0b233f);
+  letter-spacing: -0.01em;
+}
+
+.certificates-intro {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #354b63;
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.certificate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: #f7fbff;
+  border: 1px solid #d8e8f8;
+  box-shadow: 0 6px 18px rgba(11, 35, 63, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-2px);
+  border-color: #b4d4f2;
+  box-shadow: 0 10px 24px rgba(11, 35, 63, 0.09);
+}
+
+.certificate-card__img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (max-width: 860px) {
+  .certificates-section {
+    padding: 8px 0 38px;
+  }
+
+  .certificates-container {
+    padding: 0 20px;
+  }
+
+  .certificates-title {
+    font-size: 21px;
+  }
+
+  .certificates-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .certificates-grid {
+    grid-template-columns: 1fr;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
