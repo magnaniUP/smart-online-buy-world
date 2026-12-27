@@ -269,9 +269,16 @@
     }
 
     @media (max-width: 860px) {
+      .hero-media {
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 6px;
+      }
+
       .hero-stock-badge {
-        top: 6px;
-        left: 8px;
+        position: static;
+        align-self: flex-start;
+        margin-bottom: 4px;
       }
     }
 

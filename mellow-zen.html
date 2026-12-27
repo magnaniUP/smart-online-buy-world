@@ -223,9 +223,16 @@
     }
 
     @media (max-width: 860px) {
+      .hero-media {
+        flex-direction: column;
+        gap: 16px;
+        padding-top: 6px;
+      }
+
       .hero-stock-badge {
-        top: 6px;
-        left: 8px;
+        position: static;
+        align-self: flex-start;
+        margin-bottom: 4px;
       }
     }
 
@@ -614,12 +621,6 @@
             </ul>
             <p class="order-form__note">Zero ryzyka i bez przedpłaty — płacisz dopiero przy odbiorze. Konsultant oddzwoni, aby potwierdzić wysyłkę w Polsce.</p>
           </div>
-
-          <hr class="hero-divider" aria-hidden="true">
-
-          <p class="hero-category">
-            Kategoria: <span itemprop="category">Wsparcie słuchu i układu nerwowego</span>
-          </p>
         </div>
       </div>
     </section>
