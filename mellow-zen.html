@@ -264,6 +264,151 @@
     gtag('js', new Date());
   </script>
   <script async src="https://pandoratracking.vercel.app/tracking.js" data-campaign="dab8863b-72bc-4233-a77a-11a7bca5ad0f" data-ref-time="10"></script>
+  <style>
+    .review-avatar--letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #e1f0ff 0%, #cbe4ff 100%);
+      border: 1px solid #b8d9fb;
+      color: var(--os-navy, #0b233f);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0;
+      user-select: none;
+    }
+
+    @media (max-width: 860px) {
+      .review-avatar--letter {
+        font-size: 19px;
+      }
+    }
+
+    /* EU Technology Section */
+    .eu-tech-section {
+      width: 100%;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+      padding: 28px 0 42px;
+    }
+
+    .eu-tech-container {
+      max-width: var(--os-container-max, 1140px);
+      margin: 0 auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 48px);
+    }
+
+    .eu-tech-title {
+      margin: 0 0 18px;
+      font-size: clamp(24px, 2.7vw, 33px);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--os-navy, #0b233f);
+      letter-spacing: -0.02em;
+    }
+
+    .eu-tech-text {
+      margin: 0 0 16px;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: #2f465f;
+    }
+
+    .eu-tech-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .eu-tech-highlight {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background-color: #d9f5ee;
+      color: #0b233f;
+      font-weight: 700;
+    }
+
+    .eu-tech-media {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .eu-tech-media__img {
+      display: block;
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      border-radius: 14px;
+      object-fit: cover;
+    }
+
+    .eu-tech-badge-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: -26px;
+      padding: 14px 20px;
+      background-color: #ffffff;
+      border: 1px solid #dceaf8;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(11, 35, 63, 0.08);
+      max-width: 340px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .eu-tech-badge-card__icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      color: #1a56db;
+    }
+
+    .eu-tech-badge-card__divider {
+      width: 1px;
+      height: 36px;
+      background-color: #dce7f2;
+      flex-shrink: 0;
+    }
+
+    .eu-tech-badge-card__text {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.35;
+      font-weight: 600;
+      color: var(--os-navy, #0b233f);
+    }
+
+    @media (max-width: 860px) {
+      .eu-tech-section {
+        padding: 20px 0 34px;
+      }
+
+      .eu-tech-container {
+        grid-template-columns: 1fr;
+        padding: 0 20px;
+        gap: 24px;
+      }
+
+      .eu-tech-title {
+        font-size: 23px;
+      }
+
+      .eu-tech-text {
+        font-size: 14.5px;
+      }
+
+      .eu-tech-badge-card {
+        margin-top: -18px;
+        padding: 12px 16px;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -502,6 +647,55 @@
         <p class="description-text">
           <strong>Mellow Zen</strong> to skoncentrowana formuła w kapsułkach dla osób dbających o słuch, która łączy melatoninę, miłorząb dwuklapowy (Ginkgo biloba), magnez oraz witaminy z grupy B. Taka kompozycja składników wspiera prawidłowe krążenie obwodowe, funkcjonowanie układu nerwowego oraz spokojny, regenerujący sen — pomagając odzyskać codzienny komfort słuchu i jasność umysłu.
         </p>
+      </div>
+    </section>
+
+    <section class="eu-tech-section" id="technologia" aria-labelledby="eu-tech-title">
+      <div class="eu-tech-container">
+        <div class="eu-tech-content">
+          <h2 id="eu-tech-title" class="eu-tech-title">
+            Zaawansowana technologia UE dla osób o słabym słuchu
+          </h2>
+          <p class="eu-tech-text">
+            W Europie ponad 47,9 milionów dorosłych ma problemy ze słuchem. Według WHO do 2050 r.
+            <strong>ponad 900 milionów ludzi</strong> na całym świecie będzie cierpieć z powodu upośledzenia słuchu.
+          </p>
+          <p class="eu-tech-text">
+            Czołowi europejscy naukowcy i specjaliści opracowali
+            <mark class="eu-tech-highlight">środek na głuchotę — Mellow Zen.</mark>
+            Po raz pierwszy w usuwaniu problemów ze słuchem została zastosowana melatonina, która działa na poziomie komórkowym.
+          </p>
+          <p class="eu-tech-text">
+            Mellow Zen wykazał się wysoką skutecznością i udowodnił, że może
+            <mark class="eu-tech-highlight">złagodzić ból, szum i stres.</mark>
+          </p>
+        </div>
+
+        <div class="eu-tech-media">
+          <img
+            src="assets/images/mellowzen-technology.png"
+            alt="Europejscy naukowcy pracujący nad formułą Mellow Zen"
+            class="eu-tech-media__img"
+            width="520"
+            height="380"
+            loading="lazy"
+          >
+          <div class="eu-tech-badge-card">
+            <img
+              src="assets/images/mellowzen-eu-emblem.png"
+              alt="Europejskie Stowarzyszenie walki z głuchotą"
+              class="eu-tech-badge-card__icon"
+              width="52"
+              height="52"
+              style="width: 52px; height: 52px; object-fit: contain;"
+              loading="lazy"
+            >
+            <div class="eu-tech-badge-card__divider" aria-hidden="true"></div>
+            <p class="eu-tech-badge-card__text">
+              Europejskie Stowarzyszenie walki z głuchotą
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -872,15 +1066,8 @@
         <div class="reviews-list">
           <article class="review-card">
             <div class="review-card__main">
-              <div class="review-avatar">
-                <img
-                  src="assets/images/recensione-giuseppe-r.jpg"
-                  alt="Zdjęcie zadowolonego klienta Mellow Zen"
-                  class="review-avatar__img"
-                  width="76"
-                  height="76"
-                  loading="lazy"
-                >
+              <div class="review-avatar review-avatar--letter" aria-hidden="true">
+                <span>LU</span>
               </div>
 
               <div class="review-body">
@@ -895,10 +1082,10 @@
                     <path d="M14.2 12.6C14.2 18.8 10.6 23.6 4.8 26.2L2.4 22.8C5.8 21.1 7.8 18.6 8.2 15.6H4.2C1.9 15.6 0.4 14.1 0.4 11.8V4.6C0.4 2.3 1.9 0.8 4.2 0.8H10.6C12.9 0.8 14.2 2.3 14.2 4.6V12.6ZM34.4 12.6C34.4 18.8 30.8 23.6 25 26.2L22.6 22.8C26 21.1 28 18.6 28.4 15.6H24.4C22.1 15.6 20.6 14.1 20.6 11.8V4.6C20.6 2.3 22.1 0.8 24.4 0.8H30.8C33.1 0.8 34.4 2.3 34.4 4.6V12.6Z" />
                   </svg>
                   <blockquote class="review-quote">
-                    &ldquo;Nie ma już szumu w uszach, stałem się bardziej spokojny i nie budzę się w środku nocy. Świetny rezultat.&rdquo;
+                    &ldquo;Dziękuję, Mellow Zen! Wcześniej prawie nigdy nie słyszałam budzika ani telefonu, co ludzie mówią dalej niż 2 metry... Po zażyciu tych kapsułek jakbym się odrodziła, znowu czuję się normalnie.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Adam K. — Rzeszów</p>
+                <p class="review-author">Lucyna — Warszawa</p>
               </div>
             </div>
 
@@ -913,15 +1100,8 @@
 
           <article class="review-card">
             <div class="review-card__main">
-              <div class="review-avatar">
-                <img
-                  src="assets/images/recensione-marco-t.jpg"
-                  alt="Zdjęcie zadowolonego klienta Mellow Zen"
-                  class="review-avatar__img"
-                  width="76"
-                  height="76"
-                  loading="lazy"
-                >
+              <div class="review-avatar review-avatar--letter" aria-hidden="true">
+                <span>AD</span>
               </div>
 
               <div class="review-body">
@@ -936,10 +1116,10 @@
                     <path d="M14.2 12.6C14.2 18.8 10.6 23.6 4.8 26.2L2.4 22.8C5.8 21.1 7.8 18.6 8.2 15.6H4.2C1.9 15.6 0.4 14.1 0.4 11.8V4.6C0.4 2.3 1.9 0.8 4.2 0.8H10.6C12.9 0.8 14.2 2.3 14.2 4.6V12.6ZM34.4 12.6C34.4 18.8 30.8 23.6 25 26.2L22.6 22.8C26 21.1 28 18.6 28.4 15.6H24.4C22.1 15.6 20.6 14.1 20.6 11.8V4.6C20.6 2.3 22.1 0.8 24.4 0.8H30.8C33.1 0.8 34.4 2.3 34.4 4.6V12.6Z" />
                   </svg>
                   <blockquote class="review-quote">
-                    &ldquo;Zacząłem zauważać, że gorzej słyszę rozmówców i musiałem prosić o powtórzenie. Po dwóch cyklach Mellow Zen słyszę wyraźnie.&rdquo;
+                    &ldquo;Otrzymałem wszystko, co chciałem, a nawet więcej. Nie ma już szumu w uszach, stałem się bardziej spokojny, nie budzę się w środku nocy. Szum nie powrócił nawet po tym, jak przestałem brać. Żałuję tylko, że wcześniej nie dowiedziałem się o Mellow Zen.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Piotr Z. — Kraków</p>
+                <p class="review-author">Adam — Rzeszów</p>
               </div>
             </div>
 
@@ -954,15 +1134,8 @@
 
           <article class="review-card">
             <div class="review-card__main">
-              <div class="review-avatar">
-                <img
-                  src="assets/images/recensione-magdalena-b.jpg"
-                  alt="Zdjęcie zadowolonej klientki Mellow Zen"
-                  class="review-avatar__img"
-                  width="76"
-                  height="76"
-                  loading="lazy"
-                >
+              <div class="review-avatar review-avatar--letter" aria-hidden="true">
+                <span>KA</span>
               </div>
 
               <div class="review-body">
@@ -977,10 +1150,10 @@
                     <path d="M14.2 12.6C14.2 18.8 10.6 23.6 4.8 26.2L2.4 22.8C5.8 21.1 7.8 18.6 8.2 15.6H4.2C1.9 15.6 0.4 14.1 0.4 11.8V4.6C0.4 2.3 1.9 0.8 4.2 0.8H10.6C12.9 0.8 14.2 2.3 14.2 4.6V12.6ZM34.4 12.6C34.4 18.8 30.8 23.6 25 26.2L22.6 22.8C26 21.1 28 18.6 28.4 15.6H24.4C22.1 15.6 20.6 14.1 20.6 11.8V4.6C20.6 2.3 22.1 0.8 24.4 0.8H30.8C33.1 0.8 34.4 2.3 34.4 4.6V12.6Z" />
                   </svg>
                   <blockquote class="review-quote">
-                    &ldquo;Pracuję w ciągłym hałasie i wydawało mi się, że ten szum prześladuje mnie nawet w domu. Bardzo się cieszę, że wybrałam Mellow Zen.&rdquo;
+                    &ldquo;Od dzieciństwa cierpię na przewlekłe zapalenie ucha środkowego. Lekarz powiedział, że istnieje wysokie ryzyko utraty słuchu. W celu zapobiegania kupiłam te kapsułki, ponieważ miały dobre recenzje. I nie żałuję, efekt jest skumulowany, ale pierwsze wyniki zauważyłam po około dwóch tygodniach.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Maria B. — Katowice</p>
+                <p class="review-author">Katarzyna — Głogów</p>
               </div>
             </div>
 
@@ -995,15 +1168,8 @@
 
           <article class="review-card">
             <div class="review-card__main">
-              <div class="review-avatar">
-                <img
-                  src="assets/images/recensione-antonio-l.jpg"
-                  alt="Zdjęcie zadowolonego klienta Mellow Zen"
-                  class="review-avatar__img"
-                  width="76"
-                  height="76"
-                  loading="lazy"
-                >
+              <div class="review-avatar review-avatar--letter" aria-hidden="true">
+                <span>AN</span>
               </div>
 
               <div class="review-body">
@@ -1018,10 +1184,10 @@
                     <path d="M14.2 12.6C14.2 18.8 10.6 23.6 4.8 26.2L2.4 22.8C5.8 21.1 7.8 18.6 8.2 15.6H4.2C1.9 15.6 0.4 14.1 0.4 11.8V4.6C0.4 2.3 1.9 0.8 4.2 0.8H10.6C12.9 0.8 14.2 2.3 14.2 4.6V12.6ZM34.4 12.6C34.4 18.8 30.8 23.6 25 26.2L22.6 22.8C26 21.1 28 18.6 28.4 15.6H24.4C22.1 15.6 20.6 14.1 20.6 11.8V4.6C20.6 2.3 22.1 0.8 24.4 0.8H30.8C33.1 0.8 34.4 2.3 34.4 4.6V12.6Z" />
                   </svg>
                   <blockquote class="review-quote">
-                    &ldquo;Pierwsze efekty zauważyłem po około dwóch tygodniach. Zniknęło nieprzyjemne ciśnienie w uszach i znów słyszę dźwięki wokół.&rdquo;
+                    &ldquo;Po nurkowaniu pojawił się silny ból w uszach. Umówiłem się na wizytę do lekarza, ale trzeba było czekać zbyt długo. Mellow Zen uratował mnie od bolesnych bólów, jestem zadowolony. Nadal biorę go w celu zapobiegania głuchoty.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Janusz W. — Wrocław</p>
+                <p class="review-author">Andrzej — Jelenia Góra</p>
               </div>
             </div>
 
@@ -1036,15 +1202,8 @@
 
           <article class="review-card">
             <div class="review-card__main">
-              <div class="review-avatar">
-                <img
-                  src="assets/images/recensione-ewa-m.jpg"
-                  alt="Zdjęcie zadowolonej klientki Mellow Zen"
-                  class="review-avatar__img"
-                  width="76"
-                  height="76"
-                  loading="lazy"
-                >
+              <div class="review-avatar review-avatar--letter" aria-hidden="true">
+                <span>MA</span>
               </div>
 
               <div class="review-body">
@@ -1059,10 +1218,10 @@
                     <path d="M14.2 12.6C14.2 18.8 10.6 23.6 4.8 26.2L2.4 22.8C5.8 21.1 7.8 18.6 8.2 15.6H4.2C1.9 15.6 0.4 14.1 0.4 11.8V4.6C0.4 2.3 1.9 0.8 4.2 0.8H10.6C12.9 0.8 14.2 2.3 14.2 4.6V12.6ZM34.4 12.6C34.4 18.8 30.8 23.6 25 26.2L22.6 22.8C26 21.1 28 18.6 28.4 15.6H24.4C22.1 15.6 20.6 14.1 20.6 11.8V4.6C20.6 2.3 22.1 0.8 24.4 0.8H30.8C33.1 0.8 34.4 2.3 34.4 4.6V12.6Z" />
                   </svg>
                   <blockquote class="review-quote">
-                    &ldquo;Wcześniej prawie nie słyszałam budzika ani rozmów z daleka. Po tych kapsułkach czuję się jak nowo narodzona.&rdquo;
+                    &ldquo;Z powodu zmian związanych z wiekiem zauważyłam, że źle słyszę. Po zakończeniu kuracji Mellow Zen było ciężko słyszeć tak wiele dźwięków, ale wciąż było to tak przyjemne — zwłaszcza śpiew ptaków.&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Lucyna M. — Warszawa</p>
+                <p class="review-author">Magdalena — Katowice</p>
               </div>
             </div>
 
@@ -1077,15 +1236,8 @@
 
           <article class="review-card">
             <div class="review-card__main">
-              <div class="review-avatar">
-                <img
-                  src="assets/images/recensione-jadwiga-k.jpg"
-                  alt="Zdjęcie zadowolonej klientki Mellow Zen"
-                  class="review-avatar__img"
-                  width="76"
-                  height="76"
-                  loading="lazy"
-                >
+              <div class="review-avatar review-avatar--letter" aria-hidden="true">
+                <span>IW</span>
               </div>
 
               <div class="review-body">
@@ -1100,10 +1252,10 @@
                     <path d="M14.2 12.6C14.2 18.8 10.6 23.6 4.8 26.2L2.4 22.8C5.8 21.1 7.8 18.6 8.2 15.6H4.2C1.9 15.6 0.4 14.1 0.4 11.8V4.6C0.4 2.3 1.9 0.8 4.2 0.8H10.6C12.9 0.8 14.2 2.3 14.2 4.6V12.6ZM34.4 12.6C34.4 18.8 30.8 23.6 25 26.2L22.6 22.8C26 21.1 28 18.6 28.4 15.6H24.4C22.1 15.6 20.6 14.1 20.6 11.8V4.6C20.6 2.3 22.1 0.8 24.4 0.8H30.8C33.1 0.8 34.4 2.3 34.4 4.6V12.6Z" />
                   </svg>
                   <blockquote class="review-quote">
-                    &ldquo;Mąż oglądał telewizję bardzo głośno, więc zamówiłam mu Mellow Zen. Minęło 1,5 miesiąca i teraz sąsiedzi nie słyszą naszego telewizora.&rdquo;
+                    &ldquo;Mąż zaczął oglądać telewizję z dużą głośnością. Podejrzewałam, że coś jest nie tak i zamówiłam mu te kapsułki. Bez większego entuzjazmu, ale zaczął stosować. Minęło 1,5 miesiąca, a teraz sąsiedzi nie słyszą nasz telewizor. Niesamowity wynik!&rdquo;
                   </blockquote>
                 </div>
-                <p class="review-author">Jagoda K. — Częstochowa</p>
+                <p class="review-author">Iwona — Częstochowa</p>
               </div>
             </div>
 
