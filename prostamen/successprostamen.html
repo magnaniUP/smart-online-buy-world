@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zamówienie Potwierdzone | ProstaMen+ — Smart Online Buy World</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/images/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/header.css">
+  <link rel="stylesheet" href="../css/hero.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <style>
+    .success-section {
+      padding: 48px 0 72px;
+      background: linear-gradient(180deg, #f2f8ff 0%, #ffffff 100%);
+    }
+
+    .success-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .success-card {
+      background-color: #ffffff;
+      border: 1px solid #dceaf8;
+      border-radius: 20px;
+      padding: 40px 34px;
+      box-shadow: 0 16px 36px rgba(11, 35, 63, 0.08);
+      text-align: center;
+    }
+
+    .success-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      background-color: #e6f7ee;
+      color: #169c56;
+    }
+
+    .success-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--os-brand, #0499ed);
+      background-color: #e6f4ff;
+      border-radius: 999px;
+    }
+
+    .success-title {
+      margin: 0 0 14px;
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--os-navy, #0b233f);
+      letter-spacing: -0.02em;
+    }
+
+    .success-text {
+      margin: 0 auto 24px;
+      max-width: 560px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #2f465f;
+    }
+
+    .success-info-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      max-width: 560px;
+      margin: 0 auto 28px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background-color: #f4f9ff;
+      border: 1px solid #dcebfa;
+      text-align: left;
+    }
+
+    .success-info-box__img {
+      width: auto;
+      height: 82px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .success-info-box__title {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--os-navy, #0b233f);
+    }
+
+    .success-info-box__desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #415870;
+    }
+
+    .success-price {
+      font-weight: 700;
+      color: var(--os-brand, #0499ed);
+    }
+
+    /* Order Bump Box */
+    .order-bump-card {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      padding: 22px;
+      border-radius: 16px;
+      border: 2px dashed #0499ed;
+      background: linear-gradient(180deg, #fffdf4 0%, #f2f8ff 100%);
+      text-align: left;
+      box-shadow: 0 10px 26px rgba(4, 153, 237, 0.08);
+    }
+
+    .order-bump__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .order-bump__badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: #fff1cc;
+      color: #9a5b00;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .order-bump__free-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .order-bump__body {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .order-bump__img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(11, 35, 63, 0.1));
+    }
+
+    .order-bump__title {
+      margin: 0 0 6px;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--os-navy, #0b233f);
+    }
+
+    .order-bump__desc {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #364e68;
+    }
+
+    .order-bump__prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 15px;
+    }
+
+    .order-bump__old {
+      color: #7a8fa6;
+      text-decoration: line-through;
+    }
+
+    .order-bump__new {
+      font-size: 20px;
+      font-weight: 700;
+      color: #16a34a;
+    }
+
+    .order-bump__cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.24);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .order-bump__cta:hover {
+      background-color: #15803d;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .site-header .header-container {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+
+      .site-header .brand-logo img {
+        width: 34px !important;
+        height: 34px !important;
+      }
+
+      .success-section {
+        padding: 8px 0 24px;
+      }
+
+      .success-container {
+        padding: 0 12px;
+      }
+
+      .success-card {
+        padding: 14px 14px 18px;
+        border-radius: 16px;
+      }
+
+      .success-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 6px;
+      }
+
+      .success-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .success-badge {
+        padding: 3px 10px;
+        margin-bottom: 6px;
+        font-size: 11px;
+      }
+
+      .success-title {
+        font-size: 19px;
+        line-height: 1.2;
+        margin-bottom: 6px;
+      }
+
+      .success-text {
+        font-size: 12.5px;
+        line-height: 1.38;
+        margin-bottom: 10px;
+      }
+
+      .success-info-box {
+        flex-direction: row;
+        align-items: center;
+        text-align: left;
+        gap: 10px;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+        border-radius: 10px;
+      }
+
+      .success-info-box__img {
+        height: 46px;
+      }
+
+      .success-info-box__title {
+        font-size: 13px;
+        margin-bottom: 2px;
+      }
+
+      .success-info-box__desc {
+        font-size: 11.5px;
+        line-height: 1.35;
+      }
+
+      .order-bump-card {
+        padding: 12px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+        text-align: left;
+      }
+
+      .order-bump__top {
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+
+      .order-bump__badge {
+        font-size: 10.5px;
+        padding: 3px 9px;
+      }
+
+      .order-bump__free-tag {
+        font-size: 11px;
+        padding: 3px 10px;
+      }
+
+      .order-bump__body {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      .order-bump__img {
+        width: 64px;
+        height: 64px;
+      }
+
+      .order-bump__title {
+        font-size: 14px;
+        margin-bottom: 3px;
+      }
+
+      .order-bump__desc {
+        font-size: 12px;
+        line-height: 1.35;
+        margin-bottom: 4px;
+      }
+
+      .order-bump__prices {
+        justify-content: flex-start;
+        font-size: 13px;
+      }
+
+      .order-bump__new {
+        font-size: 16px;
+      }
+
+      .order-bump__cta {
+        padding: 11px 16px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="header-container">
+      <a href="/prostamen" class="brand-logo" aria-label="Smart Online Buy World — Powrót na stronę ProstaMen+">
+        <img
+          src="../assets/images/favicon-96x96.png"
+          alt="Smart Online Buy World"
+          width="44"
+          height="44"
+          style="display: block; width: 44px; height: 44px; object-fit: contain; border-radius: 8px;"
+        >
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="success-section" aria-labelledby="success-title">
+      <div class="success-container">
+        <div class="success-card">
+          <div class="success-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div>
+            <span class="success-badge">Zgłoszenie przyjęte</span>
+          </div>
+
+          <h1 id="success-title" class="success-title">
+            Dziękujemy! Twoje zamówienie zostało zarejestrowane
+          </h1>
+
+          <p class="success-text">
+            Pomyślnie otrzymaliśmy Twoje zgłoszenie na produkt <strong>ProstaMen+ (30 kapsułek)</strong>.
+            Nasz konsultant wkrótce skontaktuje się z Tobą telefonicznie pod podanym numerem, aby
+            <strong>potwierdzić adres dostawy produktu</strong> i zorganizować dyskretną wysyłkę.
+          </p>
+
+          <div class="success-info-box">
+            <img
+              src="../assets/images/prostamen-plus.png"
+              alt="ProstaMen+ suplement diety 30 kapsułek"
+              class="success-info-box__img"
+              width="82"
+              height="82"
+            >
+            <div>
+              <p class="success-info-box__title">ProstaMen+ — Oferta Promocyjna (30 kapsułek)</p>
+              <p class="success-info-box__desc">
+                Zarezerwowana cena: <span class="success-price">0,00 zł</span> (zamiast 198,00 zł).
+                Miej telefon pod ręką, aby odebrać połączenie potwierdzające.
+              </p>
+            </div>
+          </div>
+
+          <div class="order-bump-card" aria-label="Dodatkowa oferta specjalna na stawy">
+            <div class="order-bump__top">
+              <span class="order-bump__badge">Oferta specjalna • Tylko teraz</span>
+              <span class="order-bump__free-tag">0 PLN</span>
+            </div>
+
+            <div class="order-bump__body">
+              <img
+                src="../assets/images/relieflex-ointment.png"
+                alt="RelieFlex — wsparcie stawów, mięśni i kręgosłupa"
+                class="order-bump__img"
+                width="92"
+                height="92"
+              >
+              <div>
+                <h2 class="order-bump__title">RelieFlex — Wsparcie Stawów i Mobilności</h2>
+                <p class="order-bump__desc">
+                  Zanim zamkniesz stronę! Jako nasz klient możesz dodatkowo zamówić oryginalny <strong>RelieFlex</strong> na komfort stawów, kolan i kręgosłupa za <strong>0 PLN</strong>.
+                </p>
+                <div class="order-bump__prices">
+                  <span class="order-bump__new">0 PLN</span>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://j94qz.doctorovtech.com/l"
+              class="order-bump__cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Odbierz RelieFlex na stawy za 0 PLN &rarr;
+            </a>
+          </div>
+
+          <a href="/prostamen" class="hero-cta">
+            <span>Powrót do strony produktu</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <a href="/prostamen" class="footer-logo" aria-label="Smart Online Buy World — Powrót na stronę ProstaMen+">
+          <img
+            src="../assets/images/favicon-96x96.png"
+            alt="Smart Online Buy World"
+            width="44"
+            height="44"
+            loading="lazy"
+            style="display: block; width: 44px; height: 44px; object-fit: contain; border-radius: 8px;"
+          >
+        </a>
+      </div>
+
+      <hr class="footer-divider" aria-hidden="true">
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2026 Smart Online Buy World. Wszelkie prawa zastrzeżone.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/protect.js" defer></script>
+</body>
+</html>

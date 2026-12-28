@@ -26,6 +26,9 @@
     { "source": "/mellow-zen/", "destination": "/mellow-zen.html" },
     { "source": "/mellowzen", "destination": "/mellow-zen.html" },
     { "source": "/mellowzen/", "destination": "/mellow-zen.html" },
+    { "source": "/prostamen/", "destination": "/prostamen.html" },
+    { "source": "/prostamen-plus", "destination": "/prostamen.html" },
+    { "source": "/prostamen-plus/", "destination": "/prostamen.html" },
     { "source": "/relieflex/", "destination": "/relieflex.html" },
     { "source": "/urovital/", "destination": "/urovital.html" }
   ]
