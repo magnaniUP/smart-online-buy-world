@@ -214,6 +214,164 @@
   <link rel="stylesheet" href="css/footer.css">
   <link rel="stylesheet" href="css/order-form.css?v=2">
   <style>
+    .hero-section {
+      background: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .hero-section {
+        background: #ffffff;
+      }
+    }
+
+    .hero-media__circle {
+      display: none;
+    }
+
+    .hero-media {
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 44px;
+    }
+
+    .hero-gallery {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      max-width: 490px;
+    }
+
+    .hero-gallery__viewport {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-gallery__track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-radius: 16px;
+    }
+
+    .hero-gallery__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hero-gallery__slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: clamp(270px, 30vw, 350px);
+    }
+
+    .hero-gallery__slide .hero-media__img {
+      height: 100%;
+      max-height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .hero-gallery__slide--photo .hero-media__img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: none;
+    }
+
+    .hero-gallery__nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 36px;
+      height: 36px;
+      border: 1px solid #e2e8f0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--os-navy, #0b233f);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(11, 35, 63, 0.12);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .hero-gallery__nav:hover {
+      background: #ffffff;
+      transform: translateY(-50%) scale(1.05);
+    }
+
+    .hero-gallery__nav--prev {
+      left: 8px;
+    }
+
+    .hero-gallery__nav--next {
+      right: 8px;
+    }
+
+    .hero-gallery__thumbs {
+      order: -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 0;
+      flex-shrink: 0;
+    }
+
+    .hero-gallery__thumb {
+      width: 60px;
+      height: 60px;
+      padding: 3px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .hero-gallery__thumb.is-active {
+      border-color: var(--os-brand, #0499ed);
+      transform: translateX(2px);
+    }
+
+    .hero-gallery__thumb img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-media {
+        padding-top: 6px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-gallery {
+        gap: 10px;
+      }
+
+      .hero-gallery__thumb {
+        width: 48px;
+        height: 48px;
+      }
+    }
+
     .hero-top-headline {
       max-width: var(--os-container-max, 1140px);
       margin: 0 auto 30px;
@@ -425,14 +583,76 @@
             W magazynie
           </span>
           <div class="hero-media__circle" aria-hidden="true"></div>
-          <img
-            src="assets/images/prostamen-plus.png"
-            alt="ProstaMen+ — Suplement diety dla mężczyzn 30 kapsułek"
-            class="hero-media__img"
-            width="360"
-            height="340"
-            itemprop="image"
-          >
+          <div class="hero-gallery" data-hero-gallery>
+            <div class="hero-gallery__thumbs" role="tablist" aria-label="Galeria zdjęć produktu">
+              <button type="button" class="hero-gallery__thumb is-active" aria-label="Zdjęcie 1" data-gallery-thumb="0">
+                <img src="assets/images/prostamen-plus.png" alt="">
+              </button>
+              <button type="button" class="hero-gallery__thumb" aria-label="Zdjęcie 2" data-gallery-thumb="1">
+                <img src="assets/images/prostamen-plus-2-clean.jpg" alt="">
+              </button>
+              <button type="button" class="hero-gallery__thumb" aria-label="Zdjęcie 3" data-gallery-thumb="2">
+                <img src="assets/images/prostamen-plus-3-clean.jpg" alt="">
+              </button>
+              <button type="button" class="hero-gallery__thumb" aria-label="Zdjęcie 4" data-gallery-thumb="3">
+                <img src="assets/images/prostamen-plus-4-clean.jpg" alt="">
+              </button>
+            </div>
+            <div class="hero-gallery__viewport">
+              <button
+                type="button"
+                class="hero-gallery__nav hero-gallery__nav--prev"
+                aria-label="Poprzednie zdjęcie produktu"
+                data-gallery-prev
+              >
+                &#8249;
+              </button>
+              <div class="hero-gallery__track" data-gallery-track>
+                <div class="hero-gallery__slide">
+                  <img
+                    src="assets/images/prostamen-plus.png"
+                    alt="ProstaMen+ — Suplement diety dla mężczyzn 30 kapsułek"
+                    class="hero-media__img"
+                    width="360"
+                    height="340"
+                    itemprop="image"
+                  >
+                </div>
+                <div class="hero-gallery__slide hero-gallery__slide--photo">
+                  <img
+                    src="assets/images/prostamen-plus-2-clean.jpg"
+                    alt="ProstaMen+ — opakowanie i kapsułki z bliska"
+                    class="hero-media__img"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="hero-gallery__slide hero-gallery__slide--photo">
+                  <img
+                    src="assets/images/prostamen-plus-3-clean.jpg"
+                    alt="ProstaMen+ — otwarte opakowanie z kapsułkami"
+                    class="hero-media__img"
+                    loading="lazy"
+                  >
+                </div>
+                <div class="hero-gallery__slide hero-gallery__slide--photo">
+                  <img
+                    src="assets/images/prostamen-plus-4-clean.jpg"
+                    alt="ProstaMen+ — dwa opakowania 30 kapsułek"
+                    class="hero-media__img"
+                    loading="lazy"
+                  >
+                </div>
+              </div>
+              <button
+                type="button"
+                class="hero-gallery__nav hero-gallery__nav--next"
+                aria-label="Następne zdjęcie produktu"
+                data-gallery-next
+              >
+                &#8250;
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="hero-content">
@@ -450,7 +670,7 @@
             <link itemprop="availability" href="https://schema.org/InStock">
             <span class="hero-price__label">Cena:</span>
             <span class="hero-price__old" aria-label="Poprzednia cena 198,00 PLN">198,00 zł</span>
-            <strong class="hero-price__value" aria-label="Cena promocyjna 0,00 PLN">0,00 zł</strong>
+            <strong class="hero-price__value" aria-label="Cena promocyjna 0 PLN">0 zł</strong>
             <span class="hero-price__discount">-100%</span>
           </div>
 
@@ -1438,7 +1658,7 @@
             >
               <div class="faq-panel__inner">
                 <p class="faq-answer">
-                  Wystarczy wpisać swoje imię i numer telefonu w formularzu na tej stronie, aby zarezerwować produkt ProstaMen+ (30 kapsułek) w promocyjnej cenie 0,00 zł (zamiast 198,00 zł). Konsultant oddzwoni, aby potwierdzić adres dyskretnej dostawy.
+                  Wystarczy wpisać swoje imię i numer telefonu w formularzu na tej stronie, aby zarezerwować produkt ProstaMen+ (30 kapsułek) w promocyjnej cenie 0 zł (zamiast 198,00 zł). Konsultant oddzwoni, aby potwierdzić adres dyskretnej dostawy.
                 </p>
               </div>
             </div>
@@ -1469,7 +1689,7 @@
               </p>
               <div class="cta-final-price-row">
                 <span class="hero-price__old" aria-label="Poprzednia cena 198,00 PLN">198,00 zł</span>
-                <strong class="hero-price__value" aria-label="Cena promocyjna 0,00 PLN">0,00 zł</strong>
+                <strong class="hero-price__value" aria-label="Cena promocyjna 0 PLN">0 zł</strong>
                 <span class="hero-price__discount">-100%</span>
               </div>
             </div>
@@ -1589,5 +1809,62 @@
   <script src="js/faq.js" defer></script>
   <script src="js/hondrovix-form.js" defer></script>
   <script src="/js/protect.js" defer></script>
+  <script>
+    (function () {
+      var gallery = document.querySelector('[data-hero-gallery]');
+      if (!gallery) return;
+      var track = gallery.querySelector('[data-gallery-track]');
+      var slides = Array.prototype.slice.call(gallery.querySelectorAll('.hero-gallery__slide'));
+      var thumbs = Array.prototype.slice.call(gallery.querySelectorAll('[data-gallery-thumb]'));
+      var prevBtn = gallery.querySelector('[data-gallery-prev]');
+      var nextBtn = gallery.querySelector('[data-gallery-next]');
+      var currentIndex = 0;
+
+      function setActiveThumb(index) {
+        currentIndex = index;
+        thumbs.forEach(function (thumb, i) {
+          thumb.classList.toggle('is-active', i === index);
+        });
+      }
+
+      function goToSlide(index) {
+        var clamped = (index + slides.length) % slides.length;
+        var target = slides[clamped];
+        if (!target) return;
+        track.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+        setActiveThumb(clamped);
+      }
+
+      thumbs.forEach(function (thumb, index) {
+        thumb.addEventListener('click', function () {
+          goToSlide(index);
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          goToSlide(currentIndex - 1);
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          goToSlide(currentIndex + 1);
+        });
+      }
+
+      var scrollTimer;
+      track.addEventListener('scroll', function () {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(function () {
+          var width = track.clientWidth || 1;
+          var idx = Math.round(track.scrollLeft / width);
+          if (idx >= 0 && idx < slides.length) {
+            setActiveThumb(idx);
+          }
+        }, 60);
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
