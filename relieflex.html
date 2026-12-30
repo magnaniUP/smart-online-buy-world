@@ -208,7 +208,6 @@
   <link rel="stylesheet" href="css/comparison.css">
   <link rel="stylesheet" href="css/how-it-works.css">
   <link rel="stylesheet" href="css/reviews.css">
-  <link rel="stylesheet" href="css/other-products.css">
   <link rel="stylesheet" href="css/faq.css">
   <link rel="stylesheet" href="css/cta-final.css">
   <link rel="stylesheet" href="css/footer.css">
@@ -502,6 +501,146 @@
       font-weight: 700;
       padding: 4px 10px;
     }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .order-form-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+      box-shadow: 0 8px 24px rgba(11, 35, 63, 0.05);
+      scroll-margin-top: 24px;
+    }
+
+    .order-form-headline {
+      margin: 0 0 14px;
+      font-size: 17px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: var(--os-navy, #0b233f);
+    }
+
+    .order-form__input {
+      height: 46px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+    }
+
+    .order-form__submit {
+      height: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .order-form__trust {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 12px 0 0;
+      border-top: 1px solid #f1f5f9;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .order-form__trust li {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .section-cta-wrap {
+      max-width: 720px;
+      margin: 28px auto 0;
+      text-align: center;
+    }
+
+    .section-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 280px;
+      padding: 14px 32px;
+      border-radius: 999px;
+      background-color: var(--os-brand, #0499ed);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(4, 153, 237, 0.24);
+      transition: background-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .section-cta-btn:hover {
+      background-color: #0387d3;
+      transform: translateY(-1px);
+    }
+
+    .section-cta-note {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .mobile-sticky-cta {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding-bottom: 72px;
+      }
+
+      .mobile-sticky-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        background: rgba(255, 255, 255, 0.96);
+        border-top: 1px solid #e2e8f0;
+        box-shadow: 0 -6px 20px rgba(11, 35, 63, 0.08);
+        backdrop-filter: blur(6px);
+        opacity: 0;
+        transform: translateY(100%);
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s ease;
+      }
+
+      .mobile-sticky-cta.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .mobile-sticky-cta__btn {
+        width: 100%;
+        max-width: 420px;
+        height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background-color: var(--os-brand, #0499ed);
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+        box-shadow: 0 6px 16px rgba(4, 153, 237, 0.24);
+      }
+    }
   </style>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -675,9 +814,9 @@
             <span class="hero-price__discount">-100%</span>
           </div>
 
-          <div class="order-form-card">
+          <div class="order-form-card" id="hero-order-form">
             <p class="order-form-headline">
-              Nie czekaj, aż dyskomfort ograniczy Twój dzień: <span>zamów RelieFlex za 0 zł (zamiast 194 zł)</span> i potwierdź wysyłkę telefonicznie!
+              Zamów RelieFlex za 0 zł &mdash; dostawa w 48h
             </p>
             <div class="order-form-error js-order-error" role="alert"></div>
             <form class="order-form js-order-form" action="/api/relieflex" method="POST">
@@ -704,7 +843,7 @@
                   class="order-form__input"
                   type="text"
                   name="name"
-                  placeholder="Wpisz swoje imię i nazwisko"
+                  placeholder="np. Jan Kowalski"
                   autocomplete="name"
                   required
                 >
@@ -741,10 +880,10 @@
                   <circle cx="9.2" cy="19.2" r="1.4" fill="currentColor" />
                   <circle cx="17.2" cy="19.2" r="1.4" fill="currentColor" />
                 </svg>
-                <span>Zamów Teraz za 0 zł</span>
+                <span>Zamów teraz za 0 zł</span>
               </button>
             </form>
-            <p class="order-form__note">Nasz konsultant skontaktuje się telefonicznie, aby potwierdzić wysyłkę w Polsce.</p>
+            <p class="order-form__note">Nasi konsultanci skontaktują się z Tobą, aby potwierdzić adres dostawy.</p>
           </div>
         </div>
       </div>
@@ -767,11 +906,10 @@
           Kiedy każdy krok, schylenie lub wstanie z łóżka staje się wyzwaniem...
         </h2>
         <p class="description-text">
-          Poranna sztywność kręgosłupa, ciągnący dyskomfort w kolanach na schodach, napięty kark po godzinach pracy czy ciężkie, zmęczone mięśnie pod koniec dnia potrafią odebrać radość z najprostszych czynności.<br>
-          Zamiast żyć z ciągłym ograniczeniem i rezygnować ze spacerów czy ulubionych zajęć, warto sięgnąć po celowane wsparcie miejscowe dokładnie tam, gdzie najbardziej go potrzebujesz.
+          Poranna sztywność pleców, ciągnięcie w kolanach na schodach czy napięty kark potrafią zepsuć cały dzień. Zamiast rezygnować z codziennej aktywności, sięgnij po celowane wsparcie dokładnie tam, gdzie najbardziej go potrzebujesz.
         </p>
         <p class="description-text">
-          <strong>RelieFlex (37,5 ml)</strong> to skoncentrowana maść kosmetyczna, która łączy chłodzący mentol, kojącą lawendę, ekstrakt z kasztanowca oraz składniki delikatnie rozgrzewające. Przynosi szybkie uczucie ulgi, rozluźnia spięte partie ciała i pozwala wrócić do swobodnego ruchu bez lepkiej warstwy na skórze.
+          <strong>RelieFlex (37,5 ml)</strong> przynosi szybką ulgę zmęczonym mięśniom, kolanom i okolicom kręgosłupa. Lekka maść błyskawicznie się wchłania, przyjemnie chłodzi i delikatnie rozgrzewa, przywracając lekkość oraz swobodę codziennego ruchu bez tłustych śladów.
         </p>
       </div>
     </section>
@@ -813,14 +951,19 @@
             </div>
           </div>
         </article>
+
+        <div class="section-cta-wrap">
+          <a href="#hero-order-form" class="section-cta-btn">Odbierz RelieFlex za 0 zł</a>
+          <p class="section-cta-note">100% za darmo &bull; Dostawa w 48h &bull; Potwierdzenie adresu telefonicznie</p>
+        </div>
       </div>
     </section>
 
     <section class="ingredients-section" id="wlasciwosci" aria-labelledby="properties-title">
       <div class="ingredients-container">
-        <h2 id="properties-title" class="ingredients-title">Jakie problemy pomaga rozwiązać RelieFlex?</h2>
+        <h2 id="properties-title" class="ingredients-title">Jakie korzyści daje regularne stosowanie RelieFlex?</h2>
         <p class="ingredients-intro">
-          Zaprojektowana z myślą o realnych dolegliwościach dnia codziennego — od porannej sztywności po wieczorne zmęczenie mięśni i stawów.
+          Lekka formuła stworzona z myślą o codziennym komforcie — od szybkiego ukojenia po swobodę każdego ruchu.
         </p>
 
         <ul class="ingredients-grid">
@@ -828,16 +971,16 @@
             <div class="ingredient-media">
               <img
                 src="assets/images/relieflex-muscles.jpg"
-                alt="Natychmiastowe ukojenie zmęczonych mięśni — RelieFlex"
+                alt="Szybkie rozluźnienie napiętych mięśni — RelieFlex"
                 class="ingredient-media__img"
                 width="138"
                 height="138"
                 loading="lazy"
               >
             </div>
-            <p class="ingredient-name">Napięte i zmęczone mięśnie</p>
+            <p class="ingredient-name">Szybkie rozluźnienie mięśni</p>
             <p class="ingredient-desc">
-              Gdy po pracy fizycznej, długim staniu lub treningu czujesz pieczenie i ciężkość — przynosi szybkie uczucie świeżości i rozluźnienia.
+              RelieFlex szybko przynosi przyjemne uczucie chłodu i odprężenia, zmniejszając napięcie oraz ciężkość po pracy fizycznej, długim staniu lub treningu.
             </p>
           </li>
 
@@ -845,16 +988,16 @@
             <div class="ingredient-media">
               <img
                 src="assets/images/relieflex-spine.jpg"
-                alt="Delikatne wsparcie okolic kręgosłupa i pleców — RelieFlex"
+                alt="Swoboda ruchu kręgosłupa i karku — RelieFlex"
                 class="ingredient-media__img"
                 width="138"
                 height="138"
                 loading="lazy"
               >
             </div>
-            <p class="ingredient-name">Sztywny kręgosłup i kark</p>
+            <p class="ingredient-name">Swoboda kręgosłupa i karku</p>
             <p class="ingredient-desc">
-              Gdy plecy lub szyja sztywnieją od siedzenia lub wysiłku — delikatnie rozgrzewa i ułatwia odzyskanie swobody przy każdym ruchu.
+              Delikatnie rozgrzewające składniki RelieFlex wspierają mikrokrążenie i rozluźniają sztywne okolice pleców oraz szyi, ułatwiając komfortowy ruch.
             </p>
           </li>
 
@@ -862,16 +1005,16 @@
             <div class="ingredient-media">
               <img
                 src="assets/images/relieflex-joints.jpg"
-                alt="Swoboda ruchu i pielęgnacja stawów — RelieFlex"
+                alt="Lekkość kolan i stawów na co dzień — RelieFlex"
                 class="ingredient-media__img"
                 width="138"
                 height="138"
                 loading="lazy"
               >
             </div>
-            <p class="ingredient-name">Dyskomfort kolan i stawów</p>
+            <p class="ingredient-name">Lekkość kolan i stawów</p>
             <p class="ingredient-desc">
-              Gdy schody, spacery lub zmiana pogody dają o sobie znać w kolanach, dłoniach i barkach — wspiera codzienną elastyczność i lekkość.
+              Maść wspiera codzienną elastyczność kolan, dłoni i barków, dzięki czemu spacery, wchodzenie po schodach i codzienne aktywności stają się łatwiejsze.
             </p>
           </li>
 
@@ -879,16 +1022,16 @@
             <div class="ingredient-media">
               <img
                 src="assets/images/hondrovix-deep-action.jpg"
-                alt="Szybkie wchłanianie lekkiej maści — RelieFlex 37,5 ml"
+                alt="Błyskawiczne wchłanianie bez tłustych śladów — RelieFlex 37,5 ml"
                 class="ingredient-media__img"
                 width="138"
                 height="138"
                 loading="lazy"
               >
             </div>
-            <p class="ingredient-name">Ulga bez brudzenia ubrań</p>
+            <p class="ingredient-name">Błyskawiczne wchłanianie</p>
             <p class="ingredient-desc">
-              Zapomnij o tłustych, długo schnących maściach — lekka formuła wchłania się błyskawicznie, dzięki czemu od razu możesz wrócić do swoich zajęć.
+              Lekka, nietłusta konsystencja szybko wnika w skórę i nie zostawia lepkiej warstwy — możesz od razu się ubrać i wrócić do swoich zajęć.
             </p>
           </li>
         </ul>
@@ -1069,6 +1212,11 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="section-cta-wrap">
+          <a href="#hero-order-form" class="section-cta-btn">Zamów teraz za 0 zł &mdash; Dostawa w 48h</a>
+          <p class="section-cta-note">Produkt 100% bezpłatny &bull; Konsultant potwierdzi adres dostawy telefonicznie</p>
         </div>
       </div>
     </section>
@@ -1508,249 +1656,10 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <section class="other-products-section" id="inne-produkty" aria-labelledby="other-products-title">
-      <div class="other-products-container">
-        <h2 id="other-products-title" class="other-products-title">Inne polecane produkty</h2>
-
-        <div class="other-products-grid" id="other-products-track">
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/colladiox-pro.png"
-                alt="Colladiox Pro — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Colladiox Pro</h3>
-              <div class="product-card__prices">
-                <span class="product-price-new product-price-free">Gratis</span>
-              </div>
-              <a
-                href="https://pl8.doctornutrifix.com/?utm_source=5745"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/mellowzen.png"
-                alt="Mellow Zen — suplement diety wspierający funkcje poznawcze"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Mellow Zen</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">198 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://mijyh.doctorleadhouse.com/l"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/cardiotonus.webp"
-                alt="Cardiotonus — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Cardiotonus</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">318 PLN</span>
-                <span class="product-price-new">159 PLN</span>
-              </div>
-              <a
-                href="https://pl4.doctorhealthpro.com/?utm_source=5749"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/forceflex.png"
-                alt="ForceFlex — suplement diety na stawy"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">ForceFlex</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">299 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://pl3.doctorwellnesslab.com/?utm_source=5751"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/endoclean.webp"
-                alt="EndoClean — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">EndoClean</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">299 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://pl4.doctorvitalcare.com/?utm_source=5753"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/cardionil.png"
-                alt="Cardionil — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Cardionil</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">299 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://pl3.doctorbodyfuel.com/?utm_source=5755"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/aurivit.png"
-                alt="Aurivit — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Aurivit</h3>
-              <div class="product-card__prices">
-                <span class="product-price-old">198 PLN</span>
-                <span class="product-price-new">99 PLN</span>
-              </div>
-              <a
-                href="https://9vgrg.doctornroman.com/l"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-
-          <article class="product-card">
-            <div class="product-card__media">
-              <img
-                src="assets/images/urigan.png"
-                alt="Urigan — suplement diety"
-                class="product-card__img"
-                width="112"
-                height="112"
-                loading="lazy"
-              >
-            </div>
-            <div class="product-card__body">
-              <h3 class="product-card__name">Urigan</h3>
-              <div class="product-card__prices">
-                <span class="product-price-new product-price-free">Gratis</span>
-              </div>
-              <a
-                href="https://4f4rt.doctortraffox.com/l"
-                class="product-card__cta"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Sprawdź ofertę
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="products-slider-controls">
-          <button type="button" class="slider-btn slider-btn--prev" aria-label="Poprzedni produkt">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-          <div class="slider-dots" aria-label="Nawigacja po produktach"></div>
-          <button type="button" class="slider-btn slider-btn--next" aria-label="Następny produkt">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
+        <div class="section-cta-wrap">
+          <a href="#hero-order-form" class="section-cta-btn">Odbierz swój RelieFlex za 0 zł</a>
+          <p class="section-cta-note">100% za darmo (0 zł) &bull; Dostawa w 48h &bull; Potwierdzenie adresu przez konsultanta</p>
         </div>
       </div>
     </section>
@@ -1902,7 +1811,7 @@
           <div class="cta-final-form-wrap">
             <div class="order-form-card">
               <p class="order-form-headline">
-                Zarezerwuj promocyjną cenę 0 zł: <span>liczba sztuk w partii ograniczona</span>
+                Zamów RelieFlex za 0 zł &mdash; dostawa w 48h
               </p>
               <div class="order-form-error js-order-error" role="alert"></div>
               <form class="order-form js-order-form" action="/api/relieflex" method="POST">
@@ -1929,7 +1838,7 @@
                     class="order-form__input"
                     type="text"
                     name="name"
-                    placeholder="Wpisz swoje imię i nazwisko"
+                    placeholder="np. Jan Kowalski"
                     autocomplete="name"
                     required
                   >
@@ -1966,15 +1875,20 @@
                     <circle cx="9.2" cy="19.2" r="1.4" fill="currentColor" />
                     <circle cx="17.2" cy="19.2" r="1.4" fill="currentColor" />
                   </svg>
-                  <span>Zamów Teraz za 0 zł</span>
+                  <span>Zamów teraz za 0 zł</span>
                 </button>
               </form>
+              <p class="order-form__note">Nasi konsultanci skontaktują się z Tobą, aby potwierdzić adres dostawy.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <div class="mobile-sticky-cta">
+    <a href="#hero-order-form" class="mobile-sticky-cta__btn">Zamów teraz za 0 zł &bull; Dostawa w 48h</a>
+  </div>
 
   <footer class="site-footer">
     <div class="footer-container">
@@ -2009,7 +1923,6 @@
   </footer>
 
   <script src="js/header.js" defer></script>
-  <script src="js/products-slider.js" defer></script>
   <script src="js/faq.js" defer></script>
   <script src="js/hondrovix-form.js" defer></script>
   <script src="/js/protect.js" defer></script>
@@ -2068,6 +1981,14 @@
           }
         }, 60);
       }, { passive: true });
+    })();
+
+    (function () {
+      var stickyCta = document.querySelector('.mobile-sticky-cta');
+      if (!stickyCta) return;
+      setTimeout(function () {
+        stickyCta.classList.add('is-visible');
+      }, 3000);
     })();
   </script>
 </body>
