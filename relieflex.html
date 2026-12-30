@@ -392,6 +392,15 @@
       color: var(--os-brand, #0499ed);
     }
 
+    .hero-top-headline__sub {
+      margin: 10px auto 0;
+      max-width: 680px;
+      font-size: clamp(14.5px, 1.5vw, 17px);
+      line-height: 1.5;
+      font-weight: 400;
+      color: #415870;
+    }
+
     @media (max-width: 600px) {
       .hero-top-headline {
         margin-bottom: 22px;
@@ -711,17 +720,13 @@
     >
       <div class="hero-top-headline">
         <h2 class="hero-top-headline__title">
-          Ból pleców, sztywność kolan lub napięte mięśnie?
-          <span>Odzyskaj lekkość ruchu z RelieFlex!</span>
+          Sztywność stawów, zmęczone mięśnie lub dyskomfort pleców?
+          <span>Poczuj ulgę i wróć do swobodnego ruchu każdego dnia!</span>
         </h2>
       </div>
 
       <div class="hero-container">
         <div class="hero-media">
-          <span class="hero-stock-badge" aria-label="Produkt dostępny w magazynie">
-            <span class="hero-stock-badge__dot" aria-hidden="true"></span>
-            W magazynie
-          </span>
           <div class="hero-media__circle" aria-hidden="true"></div>
           <div class="hero-gallery" data-hero-gallery>
             <div class="hero-gallery__thumbs" role="tablist" aria-label="Galeria zdjęć produktu">
@@ -1795,10 +1800,10 @@
 
             <div class="cta-final-copy">
               <h2 id="cta-final-title" class="cta-final-title">
-                Przestań odkładać ulgę na później — zamów RelieFlex za 0 zł!
+                Nie czekaj, aż dyskomfort ograniczy Twój dzień — odbierz RelieFlex za 0 zł!
               </h2>
               <p class="cta-final-text">
-                Odzyskaj komfort kręgosłupa, stawów i mięśni z oryginalną maścią RelieFlex 37,5 ml (-100% zamiast 194 zł). Konsultant potwierdzi wysyłkę telefonicznie.
+                Zadbaj o komfort kręgosłupa, kolan i mięśni z oryginalną maścią RelieFlex 37,5 ml (-100% zamiast 194 zł). Zostaw numer, a konsultant potwierdzi wysyłkę telefonicznie.
               </p>
               <div class="cta-final-price-row">
                 <span class="hero-price__old" aria-label="Poprzednia cena 194,00 PLN">194,00 zł</span>
@@ -1810,9 +1815,6 @@
 
           <div class="cta-final-form-wrap">
             <div class="order-form-card">
-              <p class="order-form-headline">
-                Zamów RelieFlex za 0 zł &mdash; dostawa w 48h
-              </p>
               <div class="order-form-error js-order-error" role="alert"></div>
               <form class="order-form js-order-form" action="/api/relieflex" method="POST">
                 <input type="hidden" name="offer_id" value="29692">
