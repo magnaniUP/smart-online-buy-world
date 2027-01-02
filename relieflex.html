@@ -561,7 +561,20 @@
       line-height: 1.15;
     }
 
-    #wlasciwosci .ingredient-media,
+    #wlasciwosci .ingredient-media {
+      width: 100%;
+      max-width: 240px;
+      height: 180px;
+      border-radius: 14px;
+      border: 1px solid #dcebfa;
+      box-shadow: 0 6px 18px rgba(11, 35, 63, 0.06);
+    }
+
+    #wlasciwosci .ingredient-media__img {
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
     #ingredienti .ingredient-media {
       width: clamp(160px, 16vw, 200px);
       height: clamp(160px, 16vw, 200px);
@@ -571,7 +584,11 @@
     }
 
     @media (max-width: 520px) {
-      #wlasciwosci .ingredient-media,
+      #wlasciwosci .ingredient-media {
+        max-width: 100%;
+        height: 150px;
+      }
+
       #ingredienti .ingredient-media {
         width: 148px;
         height: 148px;
@@ -809,40 +826,6 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .section-cta-wrap {
-      max-width: 720px;
-      margin: 28px auto 0;
-      text-align: center;
-    }
-
-    .section-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-width: 280px;
-      padding: 14px 32px;
-      border-radius: 999px;
-      background-color: var(--os-brand, #0499ed);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(4, 153, 237, 0.24);
-      transition: background-color 0.18s ease, transform 0.18s ease;
-    }
-
-    .section-cta-btn:hover {
-      background-color: #0387d3;
-      transform: translateY(-1px);
-    }
-
-    .section-cta-note {
-      margin: 8px 0 0;
-      font-size: 12.5px;
-      color: #64748b;
     }
 
     .mobile-sticky-cta {
@@ -1350,7 +1333,7 @@
           <li class="ingredient-item">
             <div class="ingredient-media">
               <img
-                src="assets/images/relieflex-60-muscles.jpg"
+                src="assets/images/relieflex-card-muscles.webp"
                 alt="Szybkie rozluźnienie napiętych mięśni — RelieFlex"
                 class="ingredient-media__img"
                 width="138"
@@ -1384,7 +1367,7 @@
           <li class="ingredient-item">
             <div class="ingredient-media">
               <img
-                src="assets/images/relieflex-60-joints.jpg"
+                src="assets/images/relieflex-card-joints.webp"
                 alt="Lekkość kolan i stawów na co dzień — RelieFlex"
                 class="ingredient-media__img"
                 width="138"
@@ -1401,7 +1384,7 @@
           <li class="ingredient-item">
             <div class="ingredient-media">
               <img
-                src="assets/images/relieflex-absorption.jpg"
+                src="assets/images/relieflex-card-absorption.webp"
                 alt="Błyskawiczne wchłanianie bez tłustych śladów — RelieFlex"
                 class="ingredient-media__img"
                 width="200"
@@ -1473,11 +1456,6 @@
             </div>
           </div>
         </article>
-
-        <div class="section-cta-wrap">
-          <a href="#hero-order-form" class="section-cta-btn">Odbierz RelieFlex za 97 zł</a>
-          <p class="section-cta-note">Rabat -50% (97 zł zamiast 194 zł) &bull; Dostawa w 48h &bull; Potwierdzenie adresu telefonicznie</p>
-        </div>
       </div>
     </section>
 
@@ -1655,11 +1633,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <div class="section-cta-wrap">
-          <a href="#hero-order-form" class="section-cta-btn">Zamów teraz za 97 zł &mdash; Dostawa w 48h</a>
-          <p class="section-cta-note">Rabat -50% (97 zł zamiast 194 zł) &bull; Konsultant potwierdzi adres dostawy telefonicznie</p>
         </div>
       </div>
     </section>
@@ -2081,11 +2054,6 @@
               <svg class="review-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.1l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.2z"/></svg>
             </div>
           </article>
-        </div>
-
-        <div class="section-cta-wrap">
-          <a href="#hero-order-form" class="section-cta-btn">Odbierz swój RelieFlex za 97 zł</a>
-          <p class="section-cta-note">Rabat -50% (97 zł zamiast 194 zł) &bull; Dostawa w 48h &bull; Potwierdzenie adresu przez konsultanta</p>
         </div>
       </div>
     </section>
